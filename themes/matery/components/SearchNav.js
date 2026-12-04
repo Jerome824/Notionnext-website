@@ -5,6 +5,7 @@ import Card from './Card'
 import SmartLink from '@/components/SmartLink'
 import { useEffect, useRef } from 'react'
 import { useGlobal } from '@/lib/global'
+import { translateLabel } from '../utils/bilingual'
 
 /**
  * 搜索页面的导航条
@@ -13,7 +14,7 @@ import { useGlobal } from '@/lib/global'
  */
 export default function SearchNave(props) {
   const cRef = useRef(null)
-  const { locale } = useGlobal()
+  const { locale, lang } = useGlobal()
   const { tagOptions, categoryOptions } = props
 
   useEffect(() => {
@@ -28,15 +29,15 @@ export default function SearchNave(props) {
             {/* 分类 */}
             <Card className="w-full mt-4">
                 <div className="dark:text-gray-200 mb-5 mx-3">
-                    <i className="mr-4 fas fa-th" />
+                    <i className="mr-4 fas fa-th text-[#461D6E] dark:text-[#FDB927]" />
                     {locale.COMMON.CATEGORY}:
                 </div>
                 <div id="category-list" className="duration-200 flex flex-wrap mx-8">
                     {categoryOptions?.map(category => {
                       return (
                             <SmartLink key={category.name} href={`/category/${category.name}`} passHref legacyBehavior>
-                                <div className={' duration-300 dark:hover:text-white rounded-lg px-5 cursor-pointer py-2 hover:bg-indigo-400 hover:text-white'}>
-                                    <i className="mr-4 fas fa-folder" /> {category.name}({category.count})
+                                <div className={' duration-300 dark:hover:text-white rounded-lg px-5 cursor-pointer py-2 hover:bg-[#461D6E] hover:text-white'}>
+                                    <i className="mr-4 fas fa-folder" /> {translateLabel(category.name, lang)}({category.count})
                                 </div>
                             </SmartLink>
                       )

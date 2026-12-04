@@ -26,7 +26,7 @@ export default function FloatDarkModeButton() {
       onClick={handleChangeDarkMode}>
       <i
         id='darkModeButton'
-        className={`${isDarkMode ? 'fa-sun' : 'fa-moon'} fas transform hover:scale-105 duration-200 text-white bg-indigo-700 w-10 h-10 rounded-full dark:bg-black cursor-pointer flex justify-center items-center`}
+        className={`${isDarkMode ? 'fa-sun' : 'fa-moon'} fas transform hover:scale-105 duration-200 text-white bg-[#461D6E] hover:bg-[#351454] w-10 h-10 rounded-full dark:bg-black cursor-pointer flex justify-center items-center shadow-md`}
       />
     </div>
   )

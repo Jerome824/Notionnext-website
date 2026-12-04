@@ -1,7 +1,9 @@
 import Collapse from '@/components/Collapse'
 import SmartLink from '@/components/SmartLink'
+import { useGlobal } from '@/lib/global'
 import { useRouter } from 'next/router'
 import { useState } from 'react'
+import { translateLabel } from '../utils/bilingual'
 
 /**
  * 折叠菜单
@@ -9,6 +11,7 @@ import { useState } from 'react'
  * @returns
  */
 export const MenuItemCollapse = ({ link }) => {
+  const { lang } = useGlobal()
   const [show, changeShow] = useState(false)
   const hasSubMenu = link?.subMenus?.length > 0
   const router = useRouter()
@@ -34,10 +37,10 @@ export const MenuItemCollapse = ({ link }) => {
       <div
         onClick={toggleShow}
         className={
-          'py-2 px-5 duration-300 text-base justify-between hover:bg-indigo-700 hover:text-white hover:shadow-lg cursor-pointer font-light flex flex-nowrap items-center ' +
+          'py-2.5 px-5 duration-300 text-base justify-between hover:bg-[#461D6E] hover:text-white hover:shadow-sm cursor-pointer font-normal flex flex-nowrap items-center ' +
           (selected
-            ? 'bg-indigo-500 text-white '
-            : ' text-black dark:text-white ')
+            ? 'bg-[#461D6E] text-white '
+            : ' text-[#1B1917] dark:text-white ')
         }>
         {!hasSubMenu && (
           <SmartLink href={link?.href} target={link?.target}>
@@ -45,7 +48,7 @@ export const MenuItemCollapse = ({ link }) => {
               {link.icon && (
                 <i className={`${link.icon} w-4 mr-6 text-center`} />
               )}
-              <div>{link.name}</div>
+              <div>{translateLabel(link.name, lang)}</div>
             </div>
             {link.slot}
           </SmartLink>
@@ -57,7 +60,7 @@ export const MenuItemCollapse = ({ link }) => {
             className='my-auto items-center w-full justify-between flex '>
             <div className=''>
               <i className={`${link.icon} w-4 mr-6 text-center`} />
-              {link?.name}
+              {translateLabel(link?.name, lang)}
             </div>
             <i
               className={`px-2 fas fa-chevron-left transition-all duration-200 ${isOpen ? '-rotate-90' : ''}`}></i>
@@ -72,11 +75,11 @@ export const MenuItemCollapse = ({ link }) => {
             return (
               <div
                 key={index}
-                className='cursor-pointer whitespace-nowrap dark:text-gray-200  w-full font-extralight dark:bg-black text-left px-5 justify-start bg-gray-100  hover:bg-indigo-500 dark:hover:bg-indigo-500 hover:text-white tracking-widest transition-all duration-200 border-b dark:border-gray-800 py-3 pr-6'>
+                className='cursor-pointer whitespace-nowrap dark:text-gray-200 w-full font-normal dark:bg-black text-left px-5 justify-start bg-[#F3EFE6] hover:bg-[#461D6E] dark:hover:bg-[#461D6E] hover:text-white tracking-wide transition-all duration-200 border-b border-[#E6E1D5] dark:border-gray-800 py-3 pr-6'>
                 <SmartLink href={sLink.href} target={link?.target}>
                   <span className='text-sm'>
                     <i className={`${sLink.icon} w-4 mr-3 text-center`} />
-                    {sLink.title}
+                    {translateLabel(sLink.title, lang)}
                   </span>
                 </SmartLink>
               </div>

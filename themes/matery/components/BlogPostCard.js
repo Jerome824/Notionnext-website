@@ -2,9 +2,11 @@ import LazyImage from '@/components/LazyImage'
 import NotionIcon from '@/components/NotionIcon'
 import TwikooCommentCount from '@/components/TwikooCommentCount'
 import { siteConfig } from '@/lib/config'
+import { useGlobal } from '@/lib/global'
 import { formatDateFmt } from '@/lib/utils/formatDate'
 import SmartLink from '@/components/SmartLink'
 import CONFIG from '../config'
+import { translateLabel } from '../utils/bilingual'
 import TagItemMini from './TagItemMini'
 
 /**
@@ -13,6 +15,7 @@ import TagItemMini from './TagItemMini'
  * @returns
  */
 const BlogPostCard = ({ index, post, showSummary, siteInfo }) => {
+  const { lang } = useGlobal()
   const showPreview =
     siteConfig('MATERY_POST_LIST_PREVIEW', null, CONFIG) && post.blockMap
   // matery 主题默认强制显示图片
@@ -22,7 +25,7 @@ const BlogPostCard = ({ index, post, showSummary, siteInfo }) => {
   const showPageCover =
     siteConfig('MATERY_POST_LIST_COVER', null, CONFIG) &&
     post?.pageCoverThumbnail
-  const delay = (index % 3) * 300
+  const delay = (index % 3) * 150
 
   return (
     <div
@@ -31,73 +34,74 @@ const BlogPostCard = ({ index, post, showSummary, siteInfo }) => {
       data-aos-delay={delay}
       data-aos-once='true'
       data-aos-anchor-placement='top-bottom'
-      className='w-full mb-4 overflow-hidden shadow-md border dark:border-black rounded-xl bg-white dark:bg-hexo-black-gray'>
-      {/* 固定高度 ，空白用图片拉升填充 */}
-      <header className='group flex flex-col h-80 justify-between'>
+      className='w-full h-full mb-4 overflow-hidden rounded-lg border border-[#E6E1D5] bg-white shadow-sm transition-all duration-300 hover:-translate-y-1 hover:border-[#461D6E] hover:shadow-[0_12px_28px_rgba(70,29,110,0.08)] dark:border-gray-800 dark:bg-hexo-black-gray'>
+      {/* 卡片主体 */}
+      <header className='group flex flex-col h-full justify-between'>
         {/* 头部图片 填充卡片 */}
         {showPageCover && (
           <SmartLink href={post?.href} passHref legacyBehavior>
-            <div className='flex flex-grow w-full relative duration-200 = rounded-t-md cursor-pointer transform overflow-hidden'>
+            <div className='flex w-full h-52 relative duration-200 rounded-t-lg cursor-pointer transform overflow-hidden'>
               <LazyImage
                 src={post?.pageCoverThumbnail}
                 alt={post.title}
-                className='h-full w-full group-hover:scale-125 group-hover:brightness-50 rounded-t-md transform object-cover duration-500'
+                className='h-full w-full group-hover:scale-110 group-hover:brightness-75 rounded-t-lg transform object-cover duration-500'
               />
-              <h2 className='absolute bottom-0 left-0 text-white p-6 text-2xl replace break-words w-full shadow-text z-30'>
+              <h2 className='editorial-display absolute bottom-0 left-0 text-white p-5 text-xl sm:text-2xl font-medium leading-snug replace break-words w-full shadow-text z-30'>
                 {siteConfig('POST_TITLE_ICON') && (
                   <NotionIcon icon={post.pageIcon} />
                 )}
                 {post.title}
               </h2>
               {/* 放在图片的阴影遮罩，便于突出文字 */}
-              <div className='h-1/2 w-full absolute left-0 bottom-0 z-20 opacity-75 transition-all duration-200'>
-                <div className='h-full w-full absolute bg-gradient-to-b from-transparent to-black'></div>
+              <div className='h-2/3 w-full absolute left-0 bottom-0 z-20 transition-all duration-200 pointer-events-none'>
+                <div className='h-full w-full absolute bg-gradient-to-t from-black/80 via-black/30 to-transparent'></div>
               </div>
             </div>
           </SmartLink>
         )}
 
         {/* 文字描述 */}
-        <main>
+        <main className='flex flex-col flex-1 justify-between'>
           {/* 描述 */}
-          <div className='px-4 flex flex-col w-full  text-gray-700  dark:text-gray-300'>
+          <div className='px-5 pt-3 pb-2 flex flex-col w-full text-[#635F56] dark:text-gray-300'>
             {(!showPreview || showSummary) && post.summary && (
-              <p className='replace my-2 text-sm font-light leading-7 line-clamp-3'>
+              <p className='replace my-1.5 text-sm leading-relaxed line-clamp-3'>
                 {post.summary}
               </p>
             )}
 
-            <div className='text-gray-800 justify-between flex my-2  dark:text-gray-300'>
-              <div>
+            <div className='text-[#989284] font-mono justify-between items-center flex my-2 pt-2 border-t border-[#E6E1D5]/70 dark:border-gray-800 dark:text-gray-400 text-xs'>
+              <div className='flex items-center'>
                 <SmartLink
                   href={`/archive#${formatDateFmt(post?.publishDate, 'yyyy-MM')}`}
                   passHref
-                  className='font-light hover:underline cursor-pointer text-sm leading-4 mr-3'>
+                  className='hover:text-[#461D6E] dark:hover:text-[#FDB927] hover:underline cursor-pointer leading-4 mr-3'>
                   <i className='far fa-clock mr-1' />
                   {post.date?.start_date || post.lastEditedDay}
                 </SmartLink>
                 <TwikooCommentCount
                   post={post}
-                  className='hover:underline cursor-pointer text-sm'
+                  className='hover:underline cursor-pointer text-xs'
                 />
               </div>
-              <SmartLink
-                href={`/category/${post.category}`}
-                passHref
-                className='cursor-pointer font-light text-sm hover:underline hover:text-indigo-700 dark:hover:text-indigo-400 transform'>
-                <i className='mr-1 far fa-folder' />
-                {post.category}
-              </SmartLink>
+              {post.category && (
+                <SmartLink
+                  href={`/category/${post.category}`}
+                  passHref
+                  className='cursor-pointer font-medium text-[#461D6E] dark:text-[#FDB927] hover:underline transform'>
+                  <i className='mr-1 far fa-folder' />
+                  {translateLabel(post.category, lang)}
+                </SmartLink>
+              )}
             </div>
           </div>
 
           {post?.tagItems && post?.tagItems.length > 0 && (
             <>
-              <hr />
+              <hr className='border-[#E6E1D5]/70 dark:border-gray-800' />
               <div className='text-gray-400 justify-between flex px-5 py-3'>
                 <div className='md:flex-nowrap flex-wrap md:justify-start inline-block'>
-                  <div>
-                    {' '}
+                  <div className='flex flex-wrap gap-y-1.5'>
                     {post.tagItems.map(tag => (
                       <TagItemMini key={tag.name} tag={tag} />
                     ))}

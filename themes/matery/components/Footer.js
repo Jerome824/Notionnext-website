@@ -15,16 +15,16 @@ const Footer = ({ title }) => {
   })()
 
   return (
-    <footer className='relative z-10 dark:bg-black flex-shrink-0 bg-indigo-700 text-gray-300 justify-center text-center m-auto w-full leading-6  dark:text-gray-100 text-sm p-6'>
+    <footer className='relative z-10 flex-shrink-0 bg-[#F5F2EB] text-[#635F56] border-t border-[#E6E1D5] dark:bg-[#0e0d12] dark:text-gray-300 dark:border-gray-800 justify-center text-center m-auto w-full leading-6 text-sm p-7'>
       {/* <DarkModeButton/> */}
       <i className='fas fa-copyright' /> {`${copyrightDate}`}{' '}
       <span>
-        <span className='w-5 mx-1 text-center'>
-          <i className=' animate-pulse fas fa-heart' />
+        <span className='w-5 mx-1 text-center text-[#461D6E] dark:text-[#FDB927]'>
+          <i className='animate-pulse fas fa-heart' />
         </span>{' '}
         <a
           href={siteConfig('LINK')}
-          className='underline font-bold  dark:text-gray-300 '>
+          className='underline font-bold text-[#1B1917] hover:text-[#461D6E] dark:text-gray-200 dark:hover:text-[#FDB927]'>
           {siteConfig('AUTHOR')}
         </a>
         .<br />
@@ -47,13 +47,21 @@ const Footer = ({ title }) => {
           <span className='px-1 busuanzi_value_site_uv'> </span>{' '}
         </span>
         <br />
-        <h1>{title}</h1>
-        <span className='text-xs '>
+        <h1 className='editorial-display text-base font-medium text-[#1B1917] dark:text-gray-100 mt-1'>{title}</h1>
+        <span className='text-xs text-[#989284]'>
           Powered by{' '}
           <a
             href='https://github.com/notionnext-org/NotionNext'
-            className='underline dark:text-gray-300'>
+            className='underline hover:text-[#461D6E] dark:text-gray-300'>
             NotionNext {siteConfig('VERSION')}
+          </a>
+          {' · '}
+          <a
+            href='https://jeromesan.vercel.app/'
+            target='_blank'
+            rel='noopener noreferrer'
+            className='underline hover:text-[#461D6E] dark:text-gray-300'>
+            Portfolio ↗
           </a>
           .
         </span>

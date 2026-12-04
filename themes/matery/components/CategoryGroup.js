@@ -1,6 +1,9 @@
 import SmartLink from '@/components/SmartLink'
+import { useGlobal } from '@/lib/global'
+import { translateLabel } from '../utils/bilingual'
 
 const CategoryGroup = ({ currentCategory, categories }) => {
+  const { lang } = useGlobal()
   if (!categories) {
     return <></>
   }
@@ -14,11 +17,11 @@ const CategoryGroup = ({ currentCategory, categories }) => {
             href={`/category/${category.name}`}
             passHref
             className={(selected
-              ? 'hover:text-white dark:hover:text-white bg-indigo-600 text-white '
-              : 'dark:text-gray-400 text-gray-500 hover:text-white dark:hover:text-white hover:bg-indigo-600') +
-              '  text-sm w-full items-center duration-300 px-2  cursor-pointer py-1 font-light'}>
+              ? 'hover:text-white dark:hover:text-white bg-[#461D6E] text-white '
+              : 'dark:text-gray-400 text-[#635F56] hover:text-white dark:hover:text-white hover:bg-[#461D6E]') +
+              ' rounded-md text-sm w-full items-center duration-300 px-2 cursor-pointer py-1 font-normal'}>
 
-            <div> <i className={`mr-2 fas ${selected ? 'fa-folder-open' : 'fa-folder'}`} />{category.name}({category.count})</div>
+            <div> <i className={`mr-2 fas ${selected ? 'fa-folder-open' : 'fa-folder'}`} />{translateLabel(category.name, lang)}({category.count})</div>
 
           </SmartLink>
         )

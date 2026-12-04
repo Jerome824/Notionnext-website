@@ -9,15 +9,55 @@ import { themeConsoleStyle } from '@/lib/themeConsoleStyle'
 const Style = () => {
   return (
     <style jsx global>{`
-      // 底色
-      body {
-        background-color: #f5f5f5;
-      }
-      .dark body {
-        background-color: black;
+      :root {
+        --lakers-purple: #461d6e;
+        --lakers-gold: #fdb927;
+        --sc-canvas: #faf7f2;
+        --sc-surface: #ffffff;
+        --sc-line: #e6e1d5;
+        --sc-ink: #1b1917;
+        --sc-ink-soft: #635f56;
       }
 
-      /* 设置了从上到下的渐变黑色 */
+      // 底色
+      body {
+        background-color: #faf7f2;
+        color: #1b1917;
+      }
+      .dark body {
+        background-color: #0e0d12;
+        color: #e7e5e4;
+      }
+
+      #theme-matery h1,
+      #theme-matery h2,
+      #theme-matery .editorial-display {
+        font-family: 'Newsreader', 'Noto Serif SC', Georgia, serif;
+      }
+
+      #theme-matery .menu-link {
+        position: relative;
+        transition: color 0.2s ease;
+      }
+
+      #theme-matery .menu-link::after {
+        content: '';
+        position: absolute;
+        left: 0.5rem;
+        right: 1rem;
+        bottom: 0;
+        height: 2px;
+        background: #fdb927;
+        transform: scaleX(0);
+        transform-origin: left;
+        transition: transform 0.22s ease;
+      }
+
+      #theme-matery .menu-link:hover::after {
+        transform: scaleX(1);
+      }
+
+      /* 设置了从上到下的渐变黑色，保证火山湖大图文字清晰 */
       #theme-matery .header-cover::before {
         content: '';
         position: absolute;
@@ -27,18 +67,17 @@ const Style = () => {
         height: 100%;
         background: linear-gradient(
           to bottom,
-          rgba(0, 0, 0, 0.5) 0%,
-          rgba(0, 0, 0, 0.2) 10%,
-          rgba(0, 0, 0, 0) 25%,
-          rgba(0, 0, 0, 0.2) 75%,
-          rgba(0, 0, 0, 0.5) 100%
+          rgba(16, 12, 24, 0.52) 0%,
+          rgba(16, 12, 24, 0.22) 25%,
+          rgba(16, 12, 24, 0.25) 65%,
+          rgba(16, 12, 24, 0.62) 100%
         );
       }
 
       // 自定义滚动条
       ::-webkit-scrollbar {
-        width: 5px;
-        height: 5px;
+        width: 6px;
+        height: 6px;
       }
 
       ::-webkit-scrollbar-track {
@@ -46,12 +85,13 @@ const Style = () => {
       }
 
       ::-webkit-scrollbar-thumb {
-        background-color: #4338ca;
+        background-color: #461d6e;
+        border-radius: 999px;
       }
 
       * {
         scrollbar-width: thin;
-        scrollbar-color: #4338ca transparent;
+        scrollbar-color: #461d6e transparent;
       }
 
       ${themeConsoleStyle('matery', CONFIG)}

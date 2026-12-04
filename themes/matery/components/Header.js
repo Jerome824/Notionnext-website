@@ -7,6 +7,7 @@ import { useRouter } from 'next/router'
 import { useCallback, useEffect, useRef, useState } from 'react'
 import CONFIG from '../config'
 import CategoryGroup from './CategoryGroup'
+import LangSwitcher from './LangSwitcher'
 import Logo from './Logo'
 import { MenuListTop } from './MenuListTop'
 import SearchButton from './SearchButton'
@@ -25,59 +26,31 @@ const Header = props => {
   const { tags, currentTag, categories, currentCategory } = props
   const { locale } = useGlobal()
   const searchDrawer = useRef()
-  const { isDarkMode } = useGlobal()
   const throttleMs = 200
   const showSearchButton = siteConfig('MATERY_MENU_SEARCH', false, CONFIG)
+
+  const [isTransparent, setIsTransparent] = useState(false)
+  const [isNavHidden, setIsNavHidden] = useState(false)
 
   const router = useRouter()
   const scrollTrigger = useCallback(
     throttle(() => {
       requestAnimationFrame(() => {
         const scrollS = window.scrollY
-        const nav = document.querySelector('#sticky-nav')
         const header = document.querySelector('#header')
         const showNav =
           scrollS <= windowTop ||
           scrollS < 5 ||
-          (header && scrollS <= header.clientHeight * 2) // 非首页无大图时影藏顶部 滚动条置顶时隐藏// 非首页无大图时影藏顶部 滚动条置顶时隐藏
-        // 是否将导航栏透明
-        const navTransparent = header && scrollS < 300 // 透明导航条的条件
+          (header && scrollS <= header.clientHeight * 2)
+        const navTransparent = Boolean(header && scrollS < 300)
 
-        if (navTransparent) {
-          nav && nav.classList.replace('bg-indigo-700', 'bg-none')
-          nav && nav.classList.replace('text-black', 'text-white')
-          nav && nav.classList.replace('shadow-xl', 'shadow-none')
-          nav && nav.classList.replace('dark:bg-hexo-black-gray', 'transparent')
-        } else {
-          nav && nav.classList.replace('bg-none', 'bg-indigo-700')
-          nav && nav.classList.replace('text-white', 'text-black')
-          nav && nav.classList.replace('shadow-none', 'shadow-xl')
-          nav && nav.classList.replace('transparent', 'dark:bg-hexo-black-gray')
-        }
-
-        if (!showNav) {
-          nav && nav.classList.replace('top-0', '-top-20')
-          windowTop = scrollS
-        } else {
-          nav && nav.classList.replace('-top-20', 'top-0')
-          windowTop = scrollS
-        }
-        navDarkMode()
+        setIsTransparent(navTransparent)
+        setIsNavHidden(!showNav)
+        windowTop = scrollS
       })
-    }, throttleMs)
+    }, throttleMs),
+    []
   )
-
-  const navDarkMode = () => {
-    const nav = document.getElementById('sticky-nav')
-    const header = document.querySelector('#header')
-    if (!isDarkMode && nav && header) {
-      if (window.scrollY < header.clientHeight) {
-        nav?.classList?.add('dark')
-      } else {
-        nav?.classList?.remove('dark')
-      }
-    }
-  }
 
   // 监听滚动
   useEffect(() => {
@@ -87,7 +60,7 @@ const Header = props => {
     return () => {
       window.removeEventListener('scroll', scrollTrigger)
     }
-  }, [router])
+  }, [router.asPath, scrollTrigger])
 
   const [isOpen, changeShow] = useState(false)
 
@@ -150,9 +123,13 @@ const Header = props => {
       {/* 导航栏 */}
       <div
         id='sticky-nav'
-        className={
-          'flex justify-center top-0 shadow-none fixed bg-none dark:bg-hexo-black-gray text-gray-200 w-full z-30 transform transition-all duration-200'
-        }>
+        className={`flex justify-center fixed w-full z-30 transform transition-all duration-200 ${
+          isNavHidden ? '-top-20' : 'top-0'
+        } ${
+          isTransparent
+            ? 'bg-black/25 backdrop-blur-md text-white shadow-none'
+            : 'bg-[#FAF7F2]/95 backdrop-blur-md text-[#1B1917] border-b border-[#E6E1D5] shadow-sm dark:bg-[#121016]/95 dark:text-gray-100 dark:border-gray-800'
+        }`}>
         <div className='w-full max-w-6xl flex justify-between items-center px-4 py-2'>
           {/* 左侧功能 */}
           <div className='justify-start items-center block lg:hidden '>
@@ -172,11 +149,11 @@ const Header = props => {
           </div>
 
           {/* 右侧功能 */}
-          <div className='mr-1 justify-end items-center flex'>
-            <div className='hidden lg:flex'>
-              {' '}
+          <div className='mr-1 justify-end items-center flex gap-2'>
+            <div className='hidden lg:flex items-center'>
               <MenuListTop {...props} />
             </div>
+            <LangSwitcher isTransparent={isTransparent} />
             {showSearchButton && <SearchButton />}
           </div>
         </div>

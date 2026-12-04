@@ -80,7 +80,7 @@ const ReadingHome = ({
         >
           <a
             href='/rss/feed.xml'
-            className='inline-flex items-center gap-2 font-medium text-indigo-700 hover:text-orange-600 dark:text-indigo-300 dark:hover:text-orange-300'
+            className='inline-flex items-center gap-2 font-medium text-[#461D6E] hover:text-[#351454] dark:text-[#FDB927] dark:hover:text-white'
           >
             <IconRss aria-hidden='true' size={18} stroke={1.8} />
             {copy.rssLabel}
@@ -113,11 +113,11 @@ const TopicGrid = ({ copy, topics }) => {
         <SmartLink
           key={topic.name}
           href={`/category/${encodeURIComponent(topic.name)}`}
-          className='group flex min-h-28 items-start justify-between gap-4 rounded-xl border border-gray-200 bg-white p-5 shadow-sm transition hover:-translate-y-1 hover:border-indigo-300 hover:shadow-md dark:border-black dark:bg-hexo-black-gray dark:hover:border-indigo-700'
+          className='group flex min-h-28 items-start justify-between gap-4 rounded-lg border border-[#E6E1D5] bg-white p-5 shadow-sm transition hover:-translate-y-1 hover:border-[#461D6E] hover:shadow-md dark:border-gray-800 dark:bg-hexo-black-gray dark:hover:border-[#FDB927]'
         >
           <span className='min-w-0'>
-            <span className='flex items-center gap-2 font-semibold text-gray-950 dark:text-white'>
-              <span className='flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-indigo-100 text-indigo-700 dark:bg-indigo-950 dark:text-indigo-300'>
+            <span className='flex items-center gap-2 font-semibold text-[#1B1917] dark:text-white'>
+              <span className='flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-[#461D6E]/10 text-[#461D6E] dark:bg-[#461D6E]/40 dark:text-[#FDB927]'>
                 <IconFolder aria-hidden='true' size={16} stroke={1.8} />
               </span>
               <span className='break-words'>{topic.name}</span>

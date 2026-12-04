@@ -49,6 +49,11 @@ class MyDocument extends Document {
         <Head>
           <link rel='preconnect' href='https://images.unsplash.com' />
           <link rel='dns-prefetch' href='//images.unsplash.com' />
+          <link rel='preconnect' href='https://fonts.googleapis.com' />
+          <link rel='preconnect' href='https://fonts.gstatic.com' crossOrigin='anonymous' />
+          {BLOG.FONT_URL && (
+            <link rel='stylesheet' href={BLOG.FONT_URL} />
+          )}
 
           {/* 预加载字体 */}
           {BLOG.FONT_AWESOME && (

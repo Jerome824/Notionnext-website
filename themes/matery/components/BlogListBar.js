@@ -1,22 +1,23 @@
 import SmartLink from '@/components/SmartLink'
 import { useGlobal } from '@/lib/global'
+import { translateLabel } from '../utils/bilingual'
 import TagItemMiddle from './TagItemMiddle'
 
 export default function BlogListBar(props) {
   const { category, categoryOptions, tag, tagOptions } = props
-  const { locale } = useGlobal()
+  const { locale, lang } = useGlobal()
 
   if (category) {
     return (
-            <div className="drop-shadow-xl w-full mt-14 lg:mt-6 rounded-md mx-3 px-5 lg:border lg:rounded-xl lg:px-2 lg:py-4 bg-white dark:bg-hexo-black-gray  dark:border-black">
+            <div className="drop-shadow-sm w-full mt-14 lg:mt-6 rounded-lg mx-3 px-5 border border-[#E6E1D5] lg:px-2 lg:py-4 bg-white dark:bg-hexo-black-gray dark:border-gray-800">
                 <div className='flex justify-center flex-wrap'>
                     {categoryOptions?.map(e => {
                       const selected = e.name === category
                       return (
                             <SmartLink key={e.name} href={`/category/${e.name}`} passHref legacyBehavior>
-                                <div className='duration-300 text-md whitespace-nowrap dark:hover:text-white px-5 cursor-pointer py-2 hover:text-indigo-400' >
+                                <div className={`duration-300 text-md whitespace-nowrap dark:hover:text-[#FDB927] px-5 cursor-pointer py-2 hover:text-[#461D6E] ${selected ? 'font-semibold text-[#461D6E] dark:text-[#FDB927]' : ''}`} >
                                     <i className={`mr-4 fas  ${selected ? 'fa-folder-open' : 'fa-folder'}`} />
-                                    {e.name}({e.count})
+                                    {translateLabel(e.name, lang)}({e.count})
                                 </div>
                             </SmartLink>
                       )

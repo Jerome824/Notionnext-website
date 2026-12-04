@@ -26,14 +26,18 @@ const Hero = props => {
     let typedInstance
     updateHeaderHeight()
     if (document.getElementById('typed')) {
+      const greetingList = (GREETING_WORDS || '')
+        .split(String(GREETING_WORDS || '').includes('|') ? '|' : ',')
+        .map(s => s.trim())
+        .filter(Boolean)
       loadExternalResource('/js/typed.min.js', 'js')
         .then(() => {
-          if (!disposed && window.Typed) {
+          if (!disposed && window.Typed && greetingList.length > 0) {
             typedInstance = new window.Typed('#typed', {
-              strings: GREETING_WORDS.split(','),
+              strings: greetingList,
               typeSpeed: GREETING_WORDS_TYPE_SPEED,
               backSpeed: GREETING_WORDS_BACK_SPEED,
-              backDelay: 400,
+              backDelay: 600,
               showCursor: true,
               smartBackspace: true
             })
@@ -61,30 +65,31 @@ const Hero = props => {
     <header
       id='header'
       style={{ zIndex: 1 }}
-      className=' w-full h-screen relative bg-black'
+      className='w-full h-screen relative bg-[#16121d] overflow-hidden'
     >
-      <div className='text-white absolute flex flex-col h-full items-center justify-center w-full '>
+      <div className='text-white absolute inset-0 flex flex-col items-center justify-center w-full px-6 text-center z-20'>
         {/* 站点标题 */}
-        <div className='text-4xl md:text-5xl shadow-text'>
+        <div className='editorial-display text-4xl sm:text-5xl md:text-6xl font-medium tracking-tight shadow-text'>
           {siteInfo?.title || siteConfig('TITLE')}
         </div>
         {/* 站点欢迎语 */}
-        <div className='mt-2 h-12 items-center text-center shadow-text text-white text-lg'>
+        <div className='mt-3 min-h-[3rem] flex items-center justify-center text-center shadow-text text-white/95 text-base sm:text-lg max-w-2xl'>
           <span id='typed' />
         </div>
         {/* 滚动按钮 */}
-        <div
+        <button
+          type='button'
           onClick={() => {
             window.scrollTo({ top: wrapperTop, behavior: 'smooth' })
           }}
-          className='glassmorphism mt-12 border cursor-pointer w-40 text-center pt-4 pb-3 text-md text-white hover:bg-orange-600 duration-300 rounded-3xl z-40'
+          className='mt-10 inline-flex items-center justify-center gap-2.5 px-7 py-3 min-w-[11rem] rounded-full border border-white/40 bg-[#461D6E]/80 backdrop-blur-md text-sm font-semibold tracking-wide text-white shadow-lg cursor-pointer transition-all duration-300 hover:bg-[#461D6E] hover:border-[#FDB927] hover:text-[#FDB927] active:scale-95 z-40'
         >
-          <i className='animate-bounce fas fa-angle-double-down' />{' '}
+          <i className='animate-bounce fas fa-angle-double-down text-xs' />
           <span>
             {siteConfig('MATERY_SHOW_START_READING', null, CONFIG) &&
               locale.COMMON.START_READING}
           </span>
-        </div>
+        </button>
       </div>
 
       <LazyImage

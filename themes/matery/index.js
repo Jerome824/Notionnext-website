@@ -35,6 +35,7 @@ import SearchNave from './components/SearchNav'
 import TagItemMiddle from './components/TagItemMiddle'
 import CONFIG from './config'
 import { Style } from './style'
+import { translateLabel } from './utils/bilingual'
 
 const AlgoliaSearchModal = dynamic(
   () => import('@/components/AlgoliaSearchModal'),
@@ -83,7 +84,7 @@ const LayoutBase = props => {
     <ThemeGlobalMatery.Provider value={{ searchModal }}>
       <div
         id='theme-matery'
-        className={`${siteConfig('FONT_STYLE')} min-h-screen flex flex-col justify-between bg-hexo-background-gray dark:bg-black w-full scroll-smooth`}>
+        className={`${siteConfig('FONT_STYLE')} min-h-screen flex flex-col justify-between bg-[#FAF7F2] text-[#1B1917] dark:bg-[#0e0d12] dark:text-gray-200 w-full scroll-smooth`}>
         <Style />
 
         {/* 顶部导航栏 */}
@@ -320,6 +321,7 @@ const LayoutSlug = props => {
  */
 const Layout404 = props => {
   const router = useRouter()
+  const { locale } = useGlobal()
   useEffect(() => {
     // 延时3秒如果加载失败就返回首页
     setTimeout(() => {
@@ -335,13 +337,13 @@ const Layout404 = props => {
   })
   return (
     <>
-      <div className='text-black w-full h-screen text-center justify-center content-center items-center flex flex-col'>
+      <div className='text-[#1B1917] w-full h-screen text-center justify-center content-center items-center flex flex-col'>
         <div className='dark:text-gray-200'>
-          <h2 className='inline-block border-r-2 border-gray-600 mr-2 px-3 py-2 align-top'>
+          <h2 className='inline-block border-r-2 border-[#461D6E] mr-2 px-3 py-2 align-top'>
             404
           </h2>
           <div className='inline-block text-left h-32 leading-10 items-center'>
-            <h2 className='m-0 p-0'>页面未找到</h2>
+            <h2 className='m-0 p-0'>{locale.COMMON.NOT_FOUND}</h2>
           </div>
         </div>
       </div>
@@ -356,10 +358,11 @@ const Layout404 = props => {
  */
 const LayoutCategoryIndex = props => {
   const { categoryOptions } = props
+  const { lang } = useGlobal()
 
   return (
     <div id='inner-wrapper' className='w-full'>
-      <div className='drop-shadow-xl mt-8 rounded-md mx-3 px-5 lg:border lg:rounded-xl lg:px-2 lg:py-4 bg-white dark:bg-hexo-black-gray  dark:border-black dark:text-gray-300'>
+      <div className='drop-shadow-sm mt-8 rounded-lg mx-3 px-5 border border-[#E6E1D5] lg:py-4 bg-white dark:bg-hexo-black-gray dark:border-gray-800 dark:text-gray-300'>
         <div className='flex justify-center flex-wrap'>
           {categoryOptions?.map(e => {
             return (
@@ -368,8 +371,8 @@ const LayoutCategoryIndex = props => {
                 href={`/category/${e.name}`}
                 passHref
                 legacyBehavior>
-                <div className='duration-300 text-md whitespace-nowrap dark:hover:text-white px-5 cursor-pointer py-2 hover:text-indigo-400'>
-                  <i className={'mr-4 fas fa-folder'} /> {e.name}({e.count})
+                <div className='duration-300 text-md whitespace-nowrap dark:hover:text-[#FDB927] px-5 cursor-pointer py-2 hover:text-[#461D6E]'>
+                  <i className={'mr-4 fas fa-folder'} /> {translateLabel(e.name, lang)}({e.count})
                 </div>
               </SmartLink>
             )
