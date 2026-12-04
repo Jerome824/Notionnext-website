@@ -1,5 +1,6 @@
 import { siteConfig } from '@/lib/config'
 import { useGlobal } from '@/lib/global'
+import { resolveContactEmail } from '@/lib/plugins/mailEncrypt'
 import dynamic from 'next/dynamic'
 import Image from 'next/image'
 import { useRouter } from 'next/router'
@@ -33,7 +34,8 @@ const SHARE_ICON_CLASS = {
   pocket: 'fas fa-bookmark',
   instapaper: 'fas fa-newspaper',
   hatena: 'fas fa-h',
-  threads: 'fas fa-at'
+  threads: 'fas fa-at',
+  discord: 'fab fa-discord'
 }
 
 const SHARE_BG_CLASS = {
@@ -58,7 +60,8 @@ const SHARE_BG_CLASS = {
   pocket: 'bg-rose-600',
   instapaper: 'bg-zinc-700',
   hatena: 'bg-blue-500',
-  threads: 'bg-zinc-900'
+  threads: 'bg-zinc-900',
+  discord: 'bg-[#5865F2]'
 }
 
 /**
@@ -76,15 +79,35 @@ const ShareButtons = ({ post }) => {
   const body =
     post?.title + ' | ' + title + ' ' + shareUrl + ' ' + post?.summary
 
-  const services = siteConfig('POSTS_SHARE_SERVICES').split(',')
+  const services = String(siteConfig('POSTS_SHARE_SERVICES') || '')
+    .split(',')
+    .map(item => item.trim())
+    .filter(Boolean)
+  const contactEmail =
+    resolveContactEmail(siteConfig('CONTACT_EMAIL')) || 'jerome.lau824@outlook.com'
   const titleWithSiteInfo = title + ' | ' + siteConfig('TITLE')
   const { locale } = useGlobal()
   const [qrCodeShow, setQrCodeShow] = useState(false)
+  const [copiedService, setCopiedService] = useState('')
+
+  const copyShareText = (textToCopy, serviceKey) => {
+    if (navigator?.clipboard?.writeText) {
+      navigator.clipboard.writeText(textToCopy).catch(() => {})
+    }
+    setCopiedService(serviceKey)
+    window.setTimeout(() => {
+      setCopiedService(current => (current === serviceKey ? '' : current))
+    }, 2000)
+  }
 
   const copyUrl = () => {
     const decodedUrl = decodeURIComponent(shareUrl)
-    navigator?.clipboard?.writeText(decodedUrl)
-    alert(locale.COMMON.URL_COPIED + ' \n' + decodedUrl)
+    copyShareText(decodedUrl, 'link')
+  }
+
+  const copyForDiscord = () => {
+    const decodedUrl = decodeURIComponent(shareUrl)
+    copyShareText(`${title}\n${decodedUrl}`, 'discord')
   }
 
   const openPopover = () => {
@@ -124,7 +147,7 @@ const ShareButtons = ({ post }) => {
       case 'reddit':
         return `https://www.reddit.com/submit?url=${encodedUrl}&title=${encodedTitle}`
       case 'email':
-        return `mailto:?subject=${encodedTitle}&body=${encodedBody}`
+        return `mailto:${contactEmail}?subject=${encodeURIComponent(`Re: ${title}`)}&body=${encodedBody}`
       case 'twitter':
         return `https://twitter.com/intent/tweet?url=${encodedUrl}&text=${encodedTitle}&hashtags=${encodeURIComponent(tags.join(','))}`
       case 'telegram':
@@ -253,17 +276,32 @@ const ShareButtons = ({ post }) => {
                 </div>
               </button>
             )
-          case 'link':
+          case 'link': {
+            const copied = copiedService === 'link'
             return (
               <button
                 aria-label={singleService}
                 key={singleService}
                 onClick={copyUrl}
-                className={`${BASE_BUTTON_CLASS} bg-yellow-500`}
-                title={singleService}>
-                <i className={`fas fa-link ${ICON_CLASS}`} />
+                className={`${BASE_BUTTON_CLASS} ${copied ? 'bg-green-600' : 'bg-yellow-500'}`}
+                title={copied ? 'Copied!' : 'Copy link'}>
+                <i className={`fas ${copied ? 'fa-check' : 'fa-link'} ${ICON_CLASS}`} />
               </button>
             )
+          }
+          case 'discord': {
+            const copied = copiedService === 'discord'
+            return (
+              <button
+                aria-label='discord'
+                key='discord'
+                onClick={copyForDiscord}
+                className={`${BASE_BUTTON_CLASS} ${copied ? 'bg-green-600' : SHARE_BG_CLASS.discord}`}
+                title={copied ? 'Copied title & link for Discord!' : 'Copy title & link for Discord'}>
+                <i className={`${copied ? 'fas fa-check' : SHARE_ICON_CLASS.discord} ${ICON_CLASS}`} />
+              </button>
+            )
+          }
           case 'csdn':
             return (
               <button

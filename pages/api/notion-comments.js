@@ -1,5 +1,6 @@
 import { Client } from '@notionhq/client'
 import { createHash } from 'node:crypto'
+import { isAllowedPostsOrigin } from '@/lib/api/postsSecurity'
 import {
   formatNotionComment,
   getPlainText,
@@ -101,21 +102,70 @@ const getParentLevel = async (notion, parentId, postId) => {
 }
 
 export default async function handler(req, res) {
-  if (req.method === 'GET') {
+  const origin = req.headers.origin || ''
+  res.setHeader('Vary', 'Origin')
+  res.setHeader('X-Content-Type-Options', 'nosniff')
+
+  if (origin && !isAllowedPostsOrigin(origin)) {
+    res.setHeader('Cache-Control', 'private, no-store')
+    return res.status(403).json({ error: 'Forbidden' })
+  }
+  if (origin) {
+    res.setHeader('Access-Control-Allow-Origin', origin)
+  }
+
+  if (req.method === 'OPTIONS') {
+    res.setHeader('Allow', 'GET, HEAD, POST, OPTIONS')
+    res.setHeader('Access-Control-Allow-Methods', 'GET, HEAD, POST, OPTIONS')
+    res.setHeader('Access-Control-Allow-Headers', 'Content-Type')
+    res.setHeader('Cache-Control', 'public, max-age=86400')
+    return res.status(204).end()
+  }
+
+  if (req.method === 'GET' || req.method === 'HEAD') {
     const postId = String(req.query.postId || '').trim()
-    if (!postId) {
-      return res.status(400).json({ error: 'Missing postId' })
+    if (!postId || postId.length > 200) {
+      res.setHeader('Cache-Control', 'private, no-store')
+      return res.status(400).json({ error: 'Missing or invalid postId' })
+    }
+    if (!databaseId || !token) {
+      res.setHeader('X-Comments-Configured', 'false')
+      res.setHeader('Cache-Control', 'private, no-store')
+      return req.method === 'HEAD'
+        ? res.status(200).end()
+        : res.status(200).json([])
     }
     try {
-      return res.status(200).json(await fetchComments(postId))
+      const comments = await fetchComments(postId)
+      res.setHeader('X-Comments-Configured', 'true')
+      res.setHeader(
+        'Cache-Control',
+        'public, max-age=15, s-maxage=120, stale-while-revalidate=600'
+      )
+      res.setHeader(
+        'CDN-Cache-Control',
+        'public, s-maxage=120, stale-while-revalidate=600'
+      )
+      return req.method === 'HEAD'
+        ? res.status(200).end()
+        : res.status(200).json(comments)
     } catch (error) {
       console.error('Failed to fetch Notion comments:', error)
+      res.setHeader('Cache-Control', 'private, no-store')
       return res.status(500).json({ error: 'Failed to fetch comments' })
     }
   }
 
+  res.setHeader('Cache-Control', 'private, no-store')
+
   if (req.method !== 'POST') {
     return res.status(405).json({ error: 'Method Not Allowed' })
+  }
+
+  if (!databaseId || !token) {
+    return res.status(503).json({
+      error: 'Comments require NOTION_TOKEN setup in Vercel'
+    })
   }
 
   const validation = validateCommentPayload(req.body, {

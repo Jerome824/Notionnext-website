@@ -9,10 +9,14 @@ const formatTime = value => {
   const date = new Date(value)
   const diff = Date.now() - date.getTime()
   if (Number.isNaN(diff)) return ''
-  if (diff < 60 * 1000) return '刚刚'
-  if (diff < 60 * 60 * 1000) return `${Math.floor(diff / 60000)} 分钟前`
+  if (diff < 60 * 1000) return 'Just now · 刚刚'
+  if (diff < 60 * 60 * 1000) {
+    const mins = Math.floor(diff / 60000)
+    return `${mins}m ago · ${mins} 分钟前`
+  }
   if (diff < 24 * 60 * 60 * 1000) {
-    return `${Math.floor(diff / 3600000)} 小时前`
+    const hours = Math.floor(diff / 3600000)
+    return `${hours}h ago · ${hours} 小时前`
   }
   return date.toLocaleDateString()
 }
@@ -31,6 +35,7 @@ const NotionComments = ({ postId }) => {
   const [visibleRootCount, setVisibleRootCount] = useState(ROOT_PAGE_SIZE)
   const [notice, setNotice] = useState('')
   const [error, setError] = useState('')
+  const [configured, setConfigured] = useState(true)
   const [loading, setLoading] = useState(true)
   const [submitting, setSubmitting] = useState(false)
   const contentRef = useRef(null)
@@ -42,10 +47,11 @@ const NotionComments = ({ postId }) => {
       const response = await fetch(
         `/api/notion-comments?postId=${encodeURIComponent(postId)}`
       )
+      setConfigured(response.headers.get('X-Comments-Configured') !== 'false')
       if (!response.ok) throw new Error('Failed to load comments')
       setComments(await response.json())
-    } catch (error) {
-      setError('评论加载失败，请重试')
+    } catch (err) {
+      setError('Failed to load comments · 评论加载失败，请重试')
     } finally {
       setLoading(false)
     }
@@ -82,19 +88,35 @@ const NotionComments = ({ postId }) => {
           website
         })
       })
-      if (!response.ok) throw new Error('Failed to submit comment')
+      if (!response.ok) {
+        if (response.status === 429) {
+          throw new Error('Too many requests · 提交过于频繁，请稍后再试')
+        }
+        if (response.status === 503) {
+          setConfigured(false)
+          throw new Error(
+            'Comments require NOTION_TOKEN setup · 评论功能需先配置 NOTION_TOKEN'
+          )
+        }
+        const errBody = await response.json().catch(() => null)
+        throw new Error(
+          errBody?.error || 'Failed to submit comment · 评论提交失败，请稍后重试'
+        )
+      }
       const result = await response.json()
       setContent('')
       setReplyTo('')
       setNotice(
-        result.pending ? '评论已提交，审核通过后显示。' : '评论已发布。'
+        result.pending
+          ? 'Submitted for review · 评论已提交，审核通过后展示。'
+          : 'Comment posted · 评论已发布。'
       )
       if (replyTo) {
         setExpandedReplies(current => ({ ...current, [replyTo]: true }))
       }
       await loadComments()
-    } catch (error) {
-      setError('评论提交失败，请稍后重试')
+    } catch (err) {
+      setError(err?.message || 'Failed to submit comment · 评论提交失败，请稍后重试')
     } finally {
       setSubmitting(false)
     }
@@ -144,7 +166,7 @@ const NotionComments = ({ postId }) => {
           level === 0 ? 'border-b' : 'border-l pl-3 sm:pl-4'
         }`}
       >
-        <div className='flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-gray-900 text-sm font-semibold text-white dark:bg-gray-100 dark:text-gray-900'>
+        <div className='flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-[#461D6E] text-sm font-semibold text-white dark:bg-[#6f35a8] dark:text-white'>
           {getInitial(comment.author)}
         </div>
         <div className='min-w-0 flex-1'>
@@ -164,10 +186,10 @@ const NotionComments = ({ postId }) => {
           <div className='mt-2 flex flex-wrap items-center gap-3 text-sm'>
             <button
               type='button'
-              className='text-blue-600 hover:underline dark:text-blue-400'
+              className='text-[#461D6E] hover:underline dark:text-[#c79bf2]'
               onClick={() => startReply(comment)}
             >
-              回复
+              Reply · 回复
             </button>
 
             {hasReplies && level === 0 && (
@@ -176,7 +198,9 @@ const NotionComments = ({ postId }) => {
                 className='text-gray-600 hover:underline dark:text-gray-300'
                 onClick={() => toggleReplies(comment.id)}
               >
-                {repliesOpen ? '收起回复' : `查看 ${replyCount} 条回复`}
+                {repliesOpen
+                  ? 'Hide replies · 收起回复'
+                  : `View ${replyCount} ${replyCount === 1 ? 'reply' : 'replies'} · 查看 ${replyCount} 条回复`}
               </button>
             )}
           </div>
@@ -190,7 +214,7 @@ const NotionComments = ({ postId }) => {
                   className='ml-12 text-sm text-gray-600 hover:underline dark:text-gray-300'
                   onClick={() => showMoreReplies(comment.id)}
                 >
-                  展开更多回复
+                  Show more replies · 展开更多回复
                 </button>
               )}
             </div>
@@ -202,25 +226,31 @@ const NotionComments = ({ postId }) => {
 
   return (
     <div className='space-y-5'>
-      <section className='rounded-md border border-gray-200 p-4 dark:border-gray-700'>
+      <section className='rounded-lg border border-gray-200 bg-white/70 p-4 dark:border-gray-700 dark:bg-gray-900/40'>
         <div className='mb-3 flex items-center justify-between gap-3'>
           <h3 className='text-base font-semibold text-gray-900 dark:text-gray-100'>
-            评论
+            Comments · 留言
           </h3>
           <span className='text-sm text-gray-500 dark:text-gray-400'>
-            {comments.length} 条
+            {comments.length} {comments.length === 1 ? 'comment' : 'comments'}
           </span>
         </div>
 
+        {!configured && (
+          <div className='mb-3 rounded-md border border-amber-200 bg-amber-50 px-3 py-2 text-xs text-amber-800 dark:border-amber-900/60 dark:bg-amber-950/50 dark:text-amber-200'>
+            Comments backend is awaiting NOTION_TOKEN setup in Vercel · 评论存储正在等待配置 NOTION_TOKEN，提交暂不可用。
+          </div>
+        )}
+
         {replyTarget && (
           <div className='mb-3 flex items-center justify-between gap-3 rounded-md bg-gray-100 px-3 py-2 text-sm dark:bg-gray-800'>
-            <span className='truncate'>正在回复 @{replyTarget.author}</span>
+            <span className='truncate'>Replying to · 正在回复 @{replyTarget.author}</span>
             <button
               type='button'
               className='shrink-0 text-gray-600 hover:underline dark:text-gray-300'
               onClick={() => setReplyTo('')}
             >
-              取消
+              Cancel · 取消
             </button>
           </div>
         )}
@@ -233,10 +263,14 @@ const NotionComments = ({ postId }) => {
         >
           <textarea
             ref={contentRef}
-            className='w-full rounded-md border border-gray-300 bg-transparent p-3 text-sm outline-none focus:border-blue-500 dark:border-gray-600'
+            className='w-full rounded-md border border-gray-300 bg-transparent p-3 text-sm outline-none transition-colors focus:border-[#461D6E] focus:ring-1 focus:ring-[#FDB927] dark:border-gray-600 dark:focus:border-[#c79bf2]'
             maxLength={2000}
             onChange={event => setContent(event.target.value)}
-            placeholder={replyTarget ? '写下回复...' : '写下你的评论...'}
+            placeholder={
+              replyTarget
+                ? 'Write a reply... · 写下回复...'
+                : 'Write a comment... · 写下你的评论...'
+            }
             required
             rows={4}
             value={content}
@@ -255,18 +289,18 @@ const NotionComments = ({ postId }) => {
             }`}
           >
             <input
-              className='min-w-0 rounded-md border border-gray-300 bg-transparent p-2 text-sm outline-none focus:border-blue-500 dark:border-gray-600'
+              className='min-w-0 rounded-md border border-gray-300 bg-transparent p-2 text-sm outline-none transition-colors focus:border-[#461D6E] focus:ring-1 focus:ring-[#FDB927] dark:border-gray-600 dark:focus:border-[#c79bf2]'
               maxLength={40}
               onChange={event => setNickname(event.target.value)}
-              placeholder='昵称'
+              placeholder='Nickname · 昵称'
               value={nickname}
             />
             {!anonymousMode && (
               <input
-                className='min-w-0 rounded-md border border-gray-300 bg-transparent p-2 text-sm outline-none focus:border-blue-500 dark:border-gray-600'
+                className='min-w-0 rounded-md border border-gray-300 bg-transparent p-2 text-sm outline-none transition-colors focus:border-[#461D6E] focus:ring-1 focus:ring-[#FDB927] dark:border-gray-600 dark:focus:border-[#c79bf2]'
                 maxLength={254}
                 onChange={event => setAuthor(event.target.value)}
-                placeholder='邮箱，不会公开'
+                placeholder='Email (kept private) · 邮箱（不会公开）'
                 required
                 type='email'
                 value={author}
@@ -274,10 +308,14 @@ const NotionComments = ({ postId }) => {
             )}
             <button
               type='submit'
-              className='rounded-md bg-blue-600 px-4 py-2 text-sm text-white disabled:opacity-60'
+              className='rounded-md bg-[#461D6E] px-4 py-2 text-sm font-medium text-white transition-colors hover:bg-[#351454] disabled:opacity-60 dark:bg-[#5c2a8c] dark:hover:bg-[#461D6E]'
               disabled={submitting}
             >
-              {submitting ? '提交中...' : replyTarget ? '回复' : '评论'}
+              {submitting
+                ? 'Submitting... · 提交中...'
+                : replyTarget
+                  ? 'Reply · 回复'
+                  : 'Submit · 提交评论'}
             </button>
           </div>
         </form>
@@ -299,7 +337,7 @@ const NotionComments = ({ postId }) => {
               void loadComments()
             }}
           >
-            重试
+            Retry · 重试
           </button>
         </div>
       )}
@@ -325,13 +363,13 @@ const NotionComments = ({ postId }) => {
                   setVisibleRootCount(count => count + ROOT_PAGE_SIZE)
                 }
               >
-                加载更多评论
+                Load more comments · 加载更多评论
               </button>
             )}
           </>
         ) : (
           <p className='rounded-md border border-dashed border-gray-300 py-8 text-center text-sm text-gray-500 dark:border-gray-700 dark:text-gray-400'>
-            还没有评论，来写第一条吧。
+            No comments yet. Be the first to leave a note! · 还没有评论，来写第一条吧。
           </p>
         )}
       </section>
