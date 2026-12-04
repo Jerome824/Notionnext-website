@@ -57,7 +57,7 @@ const Footer = ({ title }) => {
           </a>
           {' · '}
           <a
-            href='https://jeromesan.vercel.app/'
+            href='https://jeromelau.vercel.app/'
             target='_blank'
             rel='noopener noreferrer'
             className='underline hover:text-[#461D6E] dark:text-gray-300'>
