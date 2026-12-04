@@ -3,6 +3,10 @@ import { NextRequest, NextResponse } from 'next/server'
 import { checkStrIsNotionId, getLastPartOfUrl } from '@/lib/utils'
 import { idToUuid } from 'notion-utils'
 import BLOG from './blog.config'
+import {
+  isAllowedPostsOrigin,
+  normalizePostsLimit
+} from '@/lib/api/postsSecurity'
 
 /**
  * Clerk 身份验证中间件
@@ -34,6 +38,32 @@ const isTenantAdminRoute = createRouteMatcher([
  */
 // eslint-disable-next-line @typescript-eslint/require-await, @typescript-eslint/no-explicit-any, @typescript-eslint/no-unused-vars
 const noAuthMiddleware = async (req: NextRequest, ev: any) => {
+  if (req.nextUrl.pathname === '/api/posts') {
+    const origin = req.headers.get('origin')
+    if (origin && !isAllowedPostsOrigin(origin)) {
+      return NextResponse.json(
+        { message: 'Origin not allowed' },
+        {
+          status: 403,
+          headers: {
+            'Cache-Control': 'private, no-store',
+            Vary: 'Origin'
+          }
+        }
+      )
+    }
+    const url = req.nextUrl.clone()
+    const canonicalLimit = String(normalizePostsLimit(url.searchParams.get('limit')))
+    const keys = [...url.searchParams.keys()]
+    const needsRewrite =
+      keys.length !== 1 || keys[0] !== 'limit' || url.searchParams.get('limit') !== canonicalLimit
+    if (needsRewrite) {
+      url.search = `?limit=${canonicalLimit}`
+      return NextResponse.rewrite(url)
+    }
+    return NextResponse.next()
+  }
+
   // 如果没有配置 Clerk 相关环境变量，返回一个默认响应或者继续处理请求
   if (BLOG['UUID_REDIRECT']) {
     let redirectJson: Record<string, string> = {}

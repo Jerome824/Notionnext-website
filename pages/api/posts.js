@@ -1,5 +1,9 @@
 import BLOG from '@/blog.config'
 import { fetchGlobalAllData } from '@/lib/db/SiteDataApi'
+import {
+  isAllowedPostsOrigin,
+  normalizePostsLimit
+} from '@/lib/api/postsSecurity'
 
 const CATEGORY_EN_MAP = {
   工作: 'Work',
@@ -25,7 +29,30 @@ let postsCache = {
   updatedAt: 0
 }
 
-const CACHE_TTL_MS = 60 * 1000
+let inFlightLoad = null
+
+const MEMORY_CACHE_TTL_MS = 5 * 60 * 1000
+const EDGE_S_MAXAGE_SEC = 600
+const EDGE_SWR_SEC = 3600
+const BROWSER_MAX_AGE_SEC = 120
+
+function getSharedPostsSnapshot() {
+  if (inFlightLoad) return inFlightLoad
+  inFlightLoad = loadPublishedPosts()
+    .then(loaded => {
+      if (loaded) {
+        postsCache = {
+          data: loaded,
+          updatedAt: Date.now()
+        }
+      }
+      return loaded
+    })
+    .finally(() => {
+      inFlightLoad = null
+    })
+  return inFlightLoad
+}
 
 function trimTrailingSlash(url) {
   return String(url || '').replace(/\/+$/, '')
@@ -104,45 +131,76 @@ async function loadPublishedPosts() {
 }
 
 export default async function handler(req, res) {
-  res.setHeader('Access-Control-Allow-Origin', '*')
-  res.setHeader('Access-Control-Allow-Methods', 'GET, OPTIONS')
-  res.setHeader('Access-Control-Allow-Headers', 'Content-Type')
+  // Ensure global catch-all headers from next.config.js never leak wildcard CORS on this API
+  res.removeHeader('Access-Control-Allow-Origin')
+  res.removeHeader('Access-Control-Allow-Credentials')
+  res.removeHeader('Access-Control-Allow-Methods')
+  res.setHeader('X-Content-Type-Options', 'nosniff')
+  res.setHeader('Vary', 'Origin')
+
+  const origin = req.headers?.origin
+  if (origin) {
+    if (!isAllowedPostsOrigin(origin)) {
+      res.setHeader('Cache-Control', 'private, no-store')
+      return res.status(403).json({ message: 'Origin not allowed' })
+    }
+    res.setHeader('Access-Control-Allow-Origin', origin)
+    res.setHeader('Access-Control-Allow-Methods', 'GET, HEAD, OPTIONS')
+    res.setHeader('Access-Control-Allow-Headers', 'Content-Type')
+    res.setHeader('Access-Control-Max-Age', '86400')
+  } else {
+    res.setHeader('Access-Control-Allow-Methods', 'GET, HEAD, OPTIONS')
+  }
 
   if (req.method === 'OPTIONS') {
     return res.status(204).end()
   }
 
-  if (req.method !== 'GET') {
+  if (req.method !== 'GET' && req.method !== 'HEAD') {
+    res.setHeader('Cache-Control', 'private, no-store')
     return res.status(405).json({ message: 'Method Not Allowed' })
   }
 
+  let servedStale = false
   try {
     const isFresh =
-      postsCache.data && Date.now() - postsCache.updatedAt < CACHE_TTL_MS
+      postsCache.data && Date.now() - postsCache.updatedAt < MEMORY_CACHE_TTL_MS
     if (!isFresh) {
-      const loaded = await loadPublishedPosts()
-      if (loaded) {
-        postsCache = {
-          data: loaded,
-          updatedAt: Date.now()
-        }
+      try {
+        await getSharedPostsSnapshot()
+      } catch (fetchErr) {
+        if (!postsCache.data) throw fetchErr
+        servedStale = true
+        console.warn('[api/posts] serving stale cache after upstream error:', fetchErr?.message || fetchErr)
       }
     }
 
     if (!postsCache.data) {
+      res.setHeader('Cache-Control', 'private, no-store')
       return res.status(503).json({ message: 'Posts feed temporarily unavailable' })
     }
 
-    const rawLimit = Number.parseInt(String(req.query.limit || '6'), 10)
-    const limit = Number.isFinite(rawLimit)
-      ? Math.min(Math.max(rawLimit, 1), 200)
-      : 6
+    // Snap limit to two canonical CDN cache keys (6 for blog.html, 200 for topics.html)
+    const limit = normalizePostsLimit(req.query.limit)
+
+    const sMaxAge = servedStale ? 60 : EDGE_S_MAXAGE_SEC
+    const swr = servedStale ? 600 : EDGE_SWR_SEC
+    const cdnHeader = `public, s-maxage=${sMaxAge}, stale-while-revalidate=${swr}`
 
     res.setHeader(
       'Cache-Control',
-      'public, s-maxage=60, stale-while-revalidate=300'
+      `public, max-age=${BROWSER_MAX_AGE_SEC}, s-maxage=${sMaxAge}, stale-while-revalidate=${swr}`
     )
+    res.setHeader('CDN-Cache-Control', cdnHeader)
+    res.setHeader('Vercel-CDN-Cache-Control', cdnHeader)
     res.setHeader('Content-Type', 'application/json; charset=utf-8')
+    if (servedStale) {
+      res.setHeader('X-Cache-Fallback', 'stale')
+    }
+
+    if (req.method === 'HEAD') {
+      return res.status(200).end()
+    }
 
     return res.status(200).json({
       updatedAt: new Date(postsCache.updatedAt).toISOString(),
@@ -152,6 +210,7 @@ export default async function handler(req, res) {
     })
   } catch (error) {
     console.error('[api/posts] error:', error)
+    res.setHeader('Cache-Control', 'private, no-store')
     return res.status(500).json({ message: 'Failed to load posts' })
   }
 }
