@@ -30,7 +30,9 @@ export const MenuItemDrop = ({ link }) => {
 
       {hasSubMenu && (
         <>
-          <div className='cursor-pointer menu-link pl-2 pr-4 no-underline tracking-wide pb-1 text-sm font-medium relative'>
+          <div
+            onClick={() => changeShow(true)}
+            className='cursor-pointer menu-link pl-2 pr-4 no-underline tracking-wide pb-1 text-sm font-medium relative'>
             {link?.icon && <i className={link?.icon} />} {translateLabel(link?.name, lang)}
             <i
               className={`ml-2 fa fa-angle-down duration-300  ${show ? 'rotate-180' : 'rotate-0'}`}></i>
