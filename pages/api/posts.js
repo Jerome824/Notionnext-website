@@ -135,7 +135,7 @@ export default async function handler(req, res) {
 
     const rawLimit = Number.parseInt(String(req.query.limit || '6'), 10)
     const limit = Number.isFinite(rawLimit)
-      ? Math.min(Math.max(rawLimit, 1), 50)
+      ? Math.min(Math.max(rawLimit, 1), 200)
       : 6
 
     res.setHeader(
