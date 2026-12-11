@@ -145,7 +145,7 @@ const Header = props => {
           </div>
 
           <div className='flex'>
-            <Logo {...props} />
+            <Logo {...props} isTransparent={isTransparent} />
           </div>
 
           {/* 右侧功能 */}
