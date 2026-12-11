@@ -80,11 +80,13 @@ const Style = () => {
       }
 
       #theme-matery p,
-      #theme-matery li {
+      #theme-matery li,
+      #notion-article .notion-text {
         text-wrap: pretty;
       }
 
-      #notion-article p {
+      #notion-article p,
+      #notion-article .notion-text {
         max-width: 65ch;
       }
 
