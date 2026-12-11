@@ -65,7 +65,7 @@ const BlogPostCard = ({ index, post, showSummary, siteInfo }) => {
           {/* 描述 */}
           <div className='px-5 pt-3 pb-2 flex flex-col w-full text-brand-ink-soft dark:text-brand-dark-ink'>
             {(!showPreview || showSummary) && post.summary && (
-              <p className='replace my-1.5 text-sm leading-relaxed line-clamp-3'>
+              <p className='replace my-1.5 text-base leading-relaxed line-clamp-3'>
                 {post.summary}
               </p>
             )}

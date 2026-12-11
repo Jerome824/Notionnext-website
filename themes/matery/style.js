@@ -73,10 +73,22 @@ const Style = () => {
 
       #theme-matery h1,
       #theme-matery h2,
+      #theme-matery h3,
       #theme-matery .editorial-display {
         font-family: 'Newsreader', 'Noto Serif SC', Georgia, serif;
         font-optical-sizing: auto;
         text-wrap: balance;
+      }
+
+      #theme-matery h1 {
+        letter-spacing: -0.025em;
+        line-height: 1.15;
+      }
+
+      #theme-matery h2,
+      #theme-matery h3 {
+        letter-spacing: -0.015em;
+        line-height: 1.25;
       }
 
       #theme-matery p,
@@ -88,6 +100,8 @@ const Style = () => {
       #notion-article p,
       #notion-article .notion-text {
         max-width: 65ch;
+        font-size: 1.05rem;
+        line-height: 1.62;
       }
 
       #notion-article blockquote {
