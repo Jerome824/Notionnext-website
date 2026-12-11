@@ -84,7 +84,7 @@ const LayoutBase = props => {
     <ThemeGlobalMatery.Provider value={{ searchModal }}>
       <div
         id='theme-matery'
-        className={`${siteConfig('FONT_STYLE')} min-h-screen flex flex-col justify-between bg-[#FAF7F2] text-[#1B1917] dark:bg-[#0e0d12] dark:text-gray-200 w-full scroll-smooth`}>
+        className={`${siteConfig('FONT_STYLE')} min-h-screen flex flex-col justify-between bg-brand-canvas text-brand-ink dark:bg-brand-dark-canvas dark:text-brand-dark-ink w-full scroll-smooth`}>
         <Style />
 
         {/* 顶部导航栏 */}
@@ -175,7 +175,7 @@ const LayoutSearch = props => {
         search: keyword,
         target: {
           element: 'span',
-          className: 'text-red-500 border-b border-dashed'
+          className: 'text-brand-purple dark:text-brand-gold font-semibold border-b border-dashed'
         }
       })
     }
@@ -207,7 +207,7 @@ const LayoutArchive = props => {
   return (
     <>
       <Card className='w-full mt-8'>
-        <div className='mb-10 pb-20 bg-white md:p-12 p-3 min-h-full dark:bg-hexo-black-gray'>
+        <div className='mb-10 pb-20 bg-brand-surface md:p-12 p-3 min-h-full dark:bg-brand-dark-surface'>
           {Object.keys(archivePosts).map(archiveTitle => (
             <BlogPostArchive
               key={archiveTitle}
@@ -256,7 +256,7 @@ const LayoutSlug = props => {
         className={`w-full ${fullWidth ? '' : 'lg:max-w-3xl 2xl:max-w-4xl'}`}>
         {/* 文章主体 */}
         <div
-          className={`${fullWidth ? '' : '-mt-32'} transition-all duration-300 rounded-md mx-3 lg:border lg:rounded-xl lg:py-4 bg-white dark:bg-hexo-black-gray  dark:border-black`}>
+          className={`${fullWidth ? '' : '-mt-32'} transition-all duration-300 rounded-md mx-3 lg:border lg:border-brand-line lg:rounded-xl lg:py-4 bg-brand-surface dark:bg-brand-dark-surface dark:border-brand-dark-line`}>
           {lock && <ArticleLock validPassword={validPassword} />}
 
           {!lock && post && (
@@ -292,7 +292,7 @@ const LayoutSlug = props => {
                 <hr className='border-dashed' />
 
                 {/* 评论互动 */}
-                <div className='overflow-x-auto dark:bg-hexo-black-gray px-3'>
+                <div className='overflow-x-auto dark:bg-brand-dark-surface px-3'>
                   <WWAds orientation='horizontal' />
                   <Comment frontMatter={post} />
                 </div>
@@ -337,9 +337,9 @@ const Layout404 = props => {
   })
   return (
     <>
-      <div className='text-[#1B1917] w-full h-screen text-center justify-center content-center items-center flex flex-col'>
-        <div className='dark:text-gray-200'>
-          <h2 className='inline-block border-r-2 border-[#461D6E] mr-2 px-3 py-2 align-top'>
+      <div className='text-brand-ink w-full h-screen text-center justify-center content-center items-center flex flex-col'>
+        <div className='dark:text-brand-dark-ink'>
+          <h2 className='inline-block border-r-2 border-brand-purple dark:border-brand-gold mr-2 px-3 py-2 align-top'>
             404
           </h2>
           <div className='inline-block text-left h-32 leading-10 items-center'>
@@ -362,7 +362,7 @@ const LayoutCategoryIndex = props => {
 
   return (
     <div id='inner-wrapper' className='w-full'>
-      <div className='drop-shadow-sm mt-8 rounded-lg mx-3 px-5 border border-[#E6E1D5] lg:py-4 bg-white dark:bg-hexo-black-gray dark:border-gray-800 dark:text-gray-300'>
+      <div className='drop-shadow-sm mt-8 rounded-lg mx-3 px-5 border border-brand-line lg:py-4 bg-brand-surface dark:bg-brand-dark-surface dark:border-brand-dark-line dark:text-brand-dark-ink'>
         <div className='flex justify-center flex-wrap'>
           {categoryOptions?.map(e => {
             return (
@@ -371,7 +371,7 @@ const LayoutCategoryIndex = props => {
                 href={`/category/${e.name}`}
                 passHref
                 legacyBehavior>
-                <div className='duration-300 text-md whitespace-nowrap dark:hover:text-[#FDB927] px-5 cursor-pointer py-2 hover:text-[#461D6E]'>
+                <div className='duration-300 text-md whitespace-nowrap dark:hover:text-brand-gold px-5 cursor-pointer py-2 hover:text-brand-purple'>
                   <i className={'mr-4 fas fa-folder'} /> {translateLabel(e.name, lang)}({e.count})
                 </div>
               </SmartLink>
@@ -393,8 +393,8 @@ const LayoutTagIndex = props => {
   const { locale } = useGlobal()
   return (
     <div id='inner-wrapper' className='w-full drop-shadow-xl'>
-      <div className='mt-8 rounded-md mx-3 px-5 lg:border lg:rounded-xl lg:px-2 lg:py-4 bg-white dark:bg-hexo-black-gray dark:border-black'>
-        <div className='dark:text-gray-200 py-5 text-center  text-2xl'>
+      <div className='mt-8 rounded-md mx-3 px-5 lg:border lg:border-brand-line lg:rounded-xl lg:px-2 lg:py-4 bg-brand-surface dark:bg-brand-dark-surface dark:border-brand-dark-line'>
+        <div className='dark:text-brand-dark-ink py-5 text-center  text-2xl'>
           <i className='fas fa-tags' /> {locale.COMMON.TAGS}
         </div>
 

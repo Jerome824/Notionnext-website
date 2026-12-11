@@ -27,7 +27,7 @@ const JumpToTopButton = ({ showPercent = true, percent }) => {
       <i
         id='jumpToTopButton'
         title={locale.POST.TOP}
-        className='fas fa-arrow-up transform hover:scale-105 duration-200 text-white bg-[#461D6E] hover:bg-[#351454] w-10 h-10 rounded-full dark:bg-black cursor-pointer flex justify-center items-center shadow-md'
+        className='fas fa-arrow-up transform hover:scale-105 duration-200 text-white bg-brand-purple hover:bg-brand-purple-hover w-10 h-10 rounded-full dark:bg-brand-dark-surface dark:border dark:border-brand-dark-line dark:text-brand-gold cursor-pointer flex justify-center items-center shadow-md'
       />
     </div>
   )

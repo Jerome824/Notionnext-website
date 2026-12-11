@@ -11,22 +11,50 @@ const Style = () => {
     <style jsx global>{`
       :root {
         --lakers-purple: #461d6e;
+        --lakers-purple-deep: #2a1042;
         --lakers-gold: #fdb927;
+        --lakers-gold-deep: #b45309;
         --sc-canvas: #faf7f2;
         --sc-surface: #ffffff;
+        --sc-surface-alt: #f3efe6;
+        --sc-footer-bg: #f5f2eb;
         --sc-line: #e6e1d5;
         --sc-ink: #1b1917;
         --sc-ink-soft: #635f56;
+        --sc-ink-muted: #726c62;
+        --sc-dark-canvas: #0e0d12;
+        --sc-dark-surface: #16141c;
+        --sc-dark-ink: #e7e5e4;
+        --sc-dark-ink-soft: #a8a29e;
       }
 
-      // 底色
+      /* 底色 */
       body {
-        background-color: #faf7f2;
-        color: #1b1917;
+        background-color: var(--sc-canvas);
+        color: var(--sc-ink);
       }
       .dark body {
-        background-color: #0e0d12;
-        color: #e7e5e4;
+        background-color: var(--sc-dark-canvas);
+        color: var(--sc-dark-ink);
+      }
+
+      #theme-matery ::selection {
+        background-color: #ebd6ca;
+        color: #1b1917;
+      }
+
+      .dark #theme-matery ::selection {
+        background-color: #461d6e;
+        color: #fdb927;
+      }
+
+      #theme-matery :focus-visible {
+        outline: 2px solid #461d6e;
+        outline-offset: 2px;
+      }
+
+      .dark #theme-matery :focus-visible {
+        outline-color: #fdb927;
       }
 
       #theme-matery h1,
@@ -74,7 +102,7 @@ const Style = () => {
         );
       }
 
-      // 自定义滚动条
+      /* 自定义滚动条 */
       ::-webkit-scrollbar {
         width: 6px;
         height: 6px;
@@ -92,6 +120,16 @@ const Style = () => {
       * {
         scrollbar-width: thin;
         scrollbar-color: #461d6e transparent;
+      }
+
+      @media (prefers-reduced-motion: reduce) {
+        #theme-matery *,
+        #theme-matery *::before,
+        #theme-matery *::after {
+          animation-duration: 0.01ms !important;
+          animation-iteration-count: 1 !important;
+          transition-duration: 0.01ms !important;
+        }
       }
 
       ${themeConsoleStyle('matery', CONFIG)}

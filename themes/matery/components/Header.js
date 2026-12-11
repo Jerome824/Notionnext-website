@@ -128,7 +128,7 @@ const Header = props => {
         } ${
           isTransparent
             ? 'bg-black/25 backdrop-blur-md text-white shadow-none'
-            : 'bg-[#FAF7F2]/95 backdrop-blur-md text-[#1B1917] border-b border-[#E6E1D5] shadow-sm dark:bg-[#121016]/95 dark:text-gray-100 dark:border-gray-800'
+            : 'bg-brand-canvas/95 backdrop-blur-md text-brand-ink border-b border-brand-line shadow-sm dark:bg-brand-dark-canvas/95 dark:text-brand-dark-ink dark:border-brand-dark-line'
         }`}>
         <div className='w-full max-w-6xl flex justify-between items-center px-4 py-2'>
           {/* 左侧功能 */}

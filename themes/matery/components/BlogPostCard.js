@@ -34,7 +34,7 @@ const BlogPostCard = ({ index, post, showSummary, siteInfo }) => {
       data-aos-delay={delay}
       data-aos-once='true'
       data-aos-anchor-placement='top-bottom'
-      className='w-full h-full mb-4 overflow-hidden rounded-lg border border-[#E6E1D5] bg-white shadow-sm transition-all duration-300 hover:-translate-y-1 hover:border-[#461D6E] hover:shadow-[0_12px_28px_rgba(70,29,110,0.08)] dark:border-gray-800 dark:bg-hexo-black-gray'>
+      className='w-full h-full mb-4 overflow-hidden rounded-lg border border-brand-line bg-brand-surface shadow-sm transition-all duration-300 hover:-translate-y-1 hover:border-brand-purple hover:shadow-[0_12px_28px_rgba(70,29,110,0.08)] dark:border-brand-dark-line dark:bg-brand-dark-surface dark:hover:border-brand-gold'>
       {/* 卡片主体 */}
       <header className='group flex flex-col h-full justify-between'>
         {/* 头部图片 填充卡片 */}
@@ -63,19 +63,19 @@ const BlogPostCard = ({ index, post, showSummary, siteInfo }) => {
         {/* 文字描述 */}
         <main className='flex flex-col flex-1 justify-between'>
           {/* 描述 */}
-          <div className='px-5 pt-3 pb-2 flex flex-col w-full text-[#635F56] dark:text-gray-300'>
+          <div className='px-5 pt-3 pb-2 flex flex-col w-full text-brand-ink-soft dark:text-brand-dark-ink'>
             {(!showPreview || showSummary) && post.summary && (
               <p className='replace my-1.5 text-sm leading-relaxed line-clamp-3'>
                 {post.summary}
               </p>
             )}
 
-            <div className='text-[#989284] font-mono justify-between items-center flex my-2 pt-2 border-t border-[#E6E1D5]/70 dark:border-gray-800 dark:text-gray-400 text-xs'>
+            <div className='text-brand-ink-muted font-mono justify-between items-center flex my-2 pt-2 border-t border-brand-line/70 dark:border-brand-dark-line dark:text-brand-dark-ink-soft text-xs'>
               <div className='flex items-center'>
                 <SmartLink
                   href={`/archive#${formatDateFmt(post?.publishDate, 'yyyy-MM')}`}
                   passHref
-                  className='hover:text-[#461D6E] dark:hover:text-[#FDB927] hover:underline cursor-pointer leading-4 mr-3'>
+                  className='hover:text-brand-purple dark:hover:text-brand-gold hover:underline cursor-pointer leading-4 mr-3'>
                   <i className='far fa-clock mr-1' />
                   {post.date?.start_date || post.lastEditedDay}
                 </SmartLink>
@@ -88,7 +88,7 @@ const BlogPostCard = ({ index, post, showSummary, siteInfo }) => {
                 <SmartLink
                   href={`/category/${post.category}`}
                   passHref
-                  className='cursor-pointer font-medium text-[#461D6E] dark:text-[#FDB927] hover:underline transform'>
+                  className='cursor-pointer font-medium text-brand-purple dark:text-brand-gold hover:underline transform'>
                   <i className='mr-1 far fa-folder' />
                   {translateLabel(post.category, lang)}
                 </SmartLink>
@@ -98,7 +98,7 @@ const BlogPostCard = ({ index, post, showSummary, siteInfo }) => {
 
           {post?.tagItems && post?.tagItems.length > 0 && (
             <>
-              <hr className='border-[#E6E1D5]/70 dark:border-gray-800' />
+              <hr className='border-brand-line/70 dark:border-brand-dark-line' />
               <div className='text-gray-400 justify-between flex px-5 py-3'>
                 <div className='md:flex-nowrap flex-wrap md:justify-start inline-block'>
                   <div className='flex flex-wrap gap-y-1.5'>

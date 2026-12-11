@@ -37,10 +37,10 @@ export const MenuItemCollapse = ({ link }) => {
       <div
         onClick={toggleShow}
         className={
-          'py-2.5 px-5 duration-300 text-base justify-between hover:bg-[#461D6E] hover:text-white hover:shadow-sm cursor-pointer font-normal flex flex-nowrap items-center ' +
+          'py-2.5 px-5 duration-300 text-base justify-between hover:bg-brand-purple hover:text-white hover:shadow-sm cursor-pointer font-normal flex flex-nowrap items-center ' +
           (selected
-            ? 'bg-[#461D6E] text-white '
-            : ' text-[#1B1917] dark:text-white ')
+            ? 'bg-brand-purple text-white '
+            : ' text-brand-ink dark:text-brand-dark-ink ')
         }>
         {!hasSubMenu && (
           <SmartLink href={link?.href} target={link?.target}>
@@ -75,7 +75,7 @@ export const MenuItemCollapse = ({ link }) => {
             return (
               <div
                 key={index}
-                className='cursor-pointer whitespace-nowrap dark:text-gray-200 w-full font-normal dark:bg-black text-left px-5 justify-start bg-[#F3EFE6] hover:bg-[#461D6E] dark:hover:bg-[#461D6E] hover:text-white tracking-wide transition-all duration-200 border-b border-[#E6E1D5] dark:border-gray-800 py-3 pr-6'>
+                className='cursor-pointer whitespace-nowrap dark:text-brand-dark-ink w-full font-normal dark:bg-brand-dark-surface text-left px-5 justify-start bg-brand-surface-alt hover:bg-brand-purple dark:hover:bg-brand-purple hover:text-white tracking-wide transition-all duration-200 border-b border-brand-line dark:border-brand-dark-line py-3 pr-6'>
                 <SmartLink href={sLink.href} target={link?.target}>
                   <span className='text-sm'>
                     <i className={`${sLink.icon} w-4 mr-3 text-center`} />

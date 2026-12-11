@@ -74,7 +74,7 @@ const Catalog = ({ toc }) => {
       <div
         className='overflow-y-auto overscroll-none max-h-36 lg:max-h-96 scroll-hidden'
         ref={tRef}>
-        <nav className='h-full  text-black'>
+        <nav className='h-full text-brand-ink dark:text-brand-dark-ink'>
           {toc.map(tocItem => {
             const id = uuidToId(tocItem.id)
             tocIds.push(id)
@@ -82,14 +82,14 @@ const Catalog = ({ toc }) => {
               <a
                 key={id}
                 href={`#${id}`}
-                className={`notion-table-of-contents-item duration-300 transform font-light dark:text-gray-200
+                className={`notion-table-of-contents-item duration-300 transform font-light dark:text-brand-dark-ink
             notion-table-of-contents-item-indent-level-${tocItem.indentLevel} catalog-item `}>
                 <span
                   style={{
                     display: 'inline-block',
                     marginLeft: tocItem.indentLevel * 16
                   }}
-                  className={`truncate ${activeSection === id ? 'font-bold text-green-500 underline' : ''}`}>
+                  className={`truncate ${activeSection === id ? 'font-bold text-brand-purple dark:text-brand-gold underline' : ''}`}>
                   {tocItem.text}
                 </span>
               </a>

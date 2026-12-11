@@ -15,16 +15,16 @@ const Footer = ({ title }) => {
   })()
 
   return (
-    <footer className='relative z-10 flex-shrink-0 bg-[#F5F2EB] text-[#635F56] border-t border-[#E6E1D5] dark:bg-[#0e0d12] dark:text-gray-300 dark:border-gray-800 justify-center text-center m-auto w-full leading-6 text-sm p-7'>
+    <footer className='relative z-10 flex-shrink-0 bg-brand-footer text-brand-ink-soft border-t border-brand-line dark:bg-brand-dark-canvas dark:text-brand-dark-ink-soft dark:border-brand-dark-line justify-center text-center m-auto w-full leading-6 text-sm p-7'>
       {/* <DarkModeButton/> */}
       <i className='fas fa-copyright' /> {`${copyrightDate}`}{' '}
       <span>
-        <span className='w-5 mx-1 text-center text-[#461D6E] dark:text-[#FDB927]'>
+        <span className='w-5 mx-1 text-center text-brand-purple dark:text-brand-gold'>
           <i className='animate-pulse fas fa-heart' />
         </span>{' '}
         <a
           href={siteConfig('LINK')}
-          className='underline font-bold text-[#1B1917] hover:text-[#461D6E] dark:text-gray-200 dark:hover:text-[#FDB927]'>
+          className='underline font-bold text-brand-ink hover:text-brand-purple dark:text-brand-dark-ink dark:hover:text-brand-gold'>
           {siteConfig('AUTHOR')}
         </a>
         .<br />
@@ -47,12 +47,12 @@ const Footer = ({ title }) => {
           <span className='px-1 busuanzi_value_site_uv'> </span>{' '}
         </span>
         <br />
-        <h1 className='editorial-display text-base font-medium text-[#1B1917] dark:text-gray-100 mt-1'>{title}</h1>
-        <span className='text-xs text-[#989284]'>
+        <h1 className='editorial-display text-base font-medium text-brand-ink dark:text-brand-dark-ink mt-1'>{title}</h1>
+        <span className='text-xs text-brand-ink-muted dark:text-brand-dark-ink-soft'>
           Powered by{' '}
           <a
             href='https://github.com/notionnext-org/NotionNext'
-            className='underline hover:text-[#461D6E] dark:text-gray-300'>
+            className='underline hover:text-brand-purple dark:text-brand-dark-ink dark:hover:text-brand-gold'>
             NotionNext {siteConfig('VERSION')}
           </a>
           {' · '}
@@ -60,7 +60,7 @@ const Footer = ({ title }) => {
             href='https://jeromelau.vercel.app/'
             target='_blank'
             rel='noopener noreferrer'
-            className='underline hover:text-[#461D6E] dark:text-gray-300'>
+            className='underline hover:text-brand-purple dark:text-brand-dark-ink dark:hover:text-brand-gold'>
             Portfolio ↗
           </a>
           .

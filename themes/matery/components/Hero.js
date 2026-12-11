@@ -65,7 +65,7 @@ const Hero = props => {
     <header
       id='header'
       style={{ zIndex: 1 }}
-      className='w-full h-screen relative bg-[#16121d] overflow-hidden'
+      className='w-full h-screen relative bg-brand-dark-surface overflow-hidden'
     >
       <div className='text-white absolute inset-0 flex flex-col items-center justify-center w-full px-6 text-center z-20'>
         {/* 站点标题 */}
@@ -82,7 +82,7 @@ const Hero = props => {
           onClick={() => {
             window.scrollTo({ top: wrapperTop, behavior: 'smooth' })
           }}
-          className='mt-10 inline-flex items-center justify-center gap-2.5 px-7 py-3 min-w-[11rem] rounded-full border border-white/40 bg-[#461D6E]/80 backdrop-blur-md text-sm font-semibold tracking-wide text-white shadow-lg cursor-pointer transition-all duration-300 hover:bg-[#461D6E] hover:border-[#FDB927] hover:text-[#FDB927] active:scale-95 z-40'
+          className='mt-10 inline-flex items-center justify-center gap-2.5 px-7 py-3 min-w-[11rem] rounded-full border border-white/40 bg-brand-purple/80 backdrop-blur-md text-sm font-semibold tracking-wide text-white shadow-lg cursor-pointer transition-all duration-300 hover:bg-brand-purple hover:border-brand-gold hover:text-brand-gold active:scale-95 z-40'
         >
           <i className='animate-bounce fas fa-angle-double-down text-xs' />
           <span>

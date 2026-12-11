@@ -14,7 +14,7 @@ const PaginationSimple = ({ page, totalPage }) => {
   const showNext = currentPage < totalPage
   const pagePrefix = router.asPath.split('?')[0].replace(/\/page\/[1-9]\d*/, '').replace(/\/$/, '')
   return (
-    <div className="my-10 mx-6 flex justify-between font-medium text-black dark:text-gray-100 space-x-2">
+    <div className="my-10 mx-6 flex justify-between font-medium text-brand-ink dark:text-brand-dark-ink space-x-2">
       <SmartLink
         href={{
           pathname:
@@ -28,7 +28,7 @@ const PaginationSimple = ({ page, totalPage }) => {
         <button
           rel="prev"
           className={`${
-            currentPage === 1 ? 'opacity-20  bg-gray-200  text-gray-500 pointer-events-none ' : 'block text-white bg-[#461D6E] hover:bg-[#351454]'
+            currentPage === 1 ? 'opacity-20 bg-brand-surface-alt text-brand-ink-muted pointer-events-none ' : 'block text-white bg-brand-purple hover:bg-brand-purple-hover'
           } duration-200 px-3.5 py-2 hover:border-black rounded-full`} >
           <i className='fas fa-angle-left text-2xl'/>
         </button>
@@ -43,7 +43,7 @@ const PaginationSimple = ({ page, totalPage }) => {
         <button
           rel="next"
           className={`${
-            +showNext ? 'text-white bg-[#461D6E] hover:bg-[#351454] ' : ' opacity-20 bg-gray-200 text-gray-500 pointer-events-none '
+            +showNext ? 'text-white bg-brand-purple hover:bg-brand-purple-hover ' : ' opacity-20 bg-brand-surface-alt text-brand-ink-muted pointer-events-none '
           } duration-200 px-4 py-2 hover:border-black rounded-full`}
         >
           <i className='fas fa-angle-right text-2xl'/>

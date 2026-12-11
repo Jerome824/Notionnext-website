@@ -14,7 +14,7 @@ const BlogPostArchive = ({ posts = [], archiveTitle }) => {
     return (
       <div>
         <div
-          className='pt-16 pb-4 text-3xl dark:text-gray-300'
+          className='pt-16 pb-4 text-3xl text-brand-ink dark:text-brand-dark-ink'
           id={archiveTitle}>
           {archiveTitle}
         </div>
@@ -23,14 +23,14 @@ const BlogPostArchive = ({ posts = [], archiveTitle }) => {
             return (
               <li
                 key={post.id}
-                className='border-l-2 border-[#E6E1D5] p-1 text-xs md:text-base items-center hover:scale-x-105 hover:border-[#461D6E] dark:hover:border-[#FDB927] dark:border-[#461D6E] transform duration-500'>
+                className='border-l-2 border-brand-line p-1 text-xs md:text-base items-center hover:scale-x-105 hover:border-brand-purple dark:hover:border-brand-gold dark:border-brand-purple transform duration-500'>
                 <div id={post?.publishDay}>
-                  <span className='text-[#989284] font-mono'>{post.date?.start_date}</span>{' '}
+                  <span className='text-brand-ink-muted dark:text-brand-dark-ink-soft font-mono'>{post.date?.start_date}</span>{' '}
                   &nbsp;
                   <SmartLink
                     href={post?.href}
                     passHref
-                    className='dark:text-gray-300 dark:hover:text-[#FDB927] overflow-x-hidden hover:underline hover:text-[#461D6E] cursor-pointer text-[#1B1917]'>
+                    className='dark:text-brand-dark-ink dark:hover:text-brand-gold overflow-x-hidden hover:underline hover:text-brand-purple cursor-pointer text-brand-ink'>
                     {post.title}
                   </SmartLink>
                 </div>

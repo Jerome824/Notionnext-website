@@ -13,10 +13,10 @@ export const MenuItemNormal = props => {
       title={link.href}
       href={link.href}
       className={
-        'py-2 px-5 duration-300 text-base justify-between hover:bg-[#461D6E] hover:text-white hover:shadow-sm cursor-pointer font-normal flex flex-nowrap items-center ' +
+        'py-2 px-5 duration-300 text-base justify-between hover:bg-brand-purple hover:text-white hover:shadow-sm cursor-pointer font-normal flex flex-nowrap items-center ' +
         (selected
-          ? 'bg-[#461D6E] text-white '
-          : ' text-[#1B1917] dark:text-white ')
+          ? 'bg-brand-purple text-white '
+          : ' text-brand-ink dark:text-brand-dark-ink ')
       }>
       <div className='my-auto items-center justify-between flex '>
         <i className={`${link.icon} w-4 ml-3 mr-6 text-center`} />

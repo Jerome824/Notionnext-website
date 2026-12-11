@@ -29,15 +29,38 @@ module.exports = {
     extend: {
       colors: {
         day: {
-          DEFAULT: BLOG.BACKGROUND_LIGHT || '#ffffff'
+          DEFAULT: BLOG.BACKGROUND_LIGHT || '#FAF7F2'
         },
         night: {
-          DEFAULT: BLOG.BACKGROUND_DARK || '#111827'
+          DEFAULT: BLOG.BACKGROUND_DARK || '#0E0D12'
         },
         hexo: {
           'background-gray': '#f5f5f5',
           'black-gray': '#101414',
           'light-gray': '#e5e5e5'
+        },
+        brand: {
+          purple: '#461D6E',
+          'purple-deep': '#2A1042',
+          'purple-hover': '#351454',
+          'purple-soft': '#F4EFF9',
+          gold: '#FDB927',
+          'gold-deep': '#B45309',
+          evergreen: '#264639',
+          indigo: '#274D6E',
+          canvas: '#FAF7F2',
+          surface: '#FFFFFF',
+          'surface-alt': '#F3EFE6',
+          footer: '#F5F2EB',
+          ink: '#1B1917',
+          'ink-soft': '#635F56',
+          'ink-muted': '#726C62',
+          line: '#E6E1D5',
+          'dark-canvas': '#0E0D12',
+          'dark-surface': '#16141C',
+          'dark-line': '#2A2633',
+          'dark-ink': '#E7E5E4',
+          'dark-ink-soft': '#A8A29E'
         },
         // black: '#212b36',
         'dark-700': '#090e34b3',
@@ -51,16 +74,16 @@ module.exports = {
           7: '#D1D5DB',
           8: '#E5E7EB'
         },
-        primary: '#3758F9',
-        'blue-dark': '#1B44C8',
-        secondary: '#13C296',
-        'body-color': '#637381',
-        'body-secondary': '#8899A8',
-        warning: '#FBBF24',
-        stroke: '#DFE4EA',
-        'gray-1': '#F9FAFB',
-        'gray-2': '#F3F4F6',
-        'gray-7': '#CED4DA'
+        primary: '#461D6E',
+        'blue-dark': '#2A1042',
+        secondary: '#FDB927',
+        'body-color': '#635F56',
+        'body-secondary': '#726C62',
+        warning: '#B45309',
+        stroke: '#E6E1D5',
+        'gray-1': '#FAF7F2',
+        'gray-2': '#F3EFE6',
+        'gray-7': '#C8C2B7'
       },
       maxWidth: {
         side: '14rem',

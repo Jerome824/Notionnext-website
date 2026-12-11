@@ -14,9 +14,9 @@ const Announcement = ({ notice }) => {
             data-aos-duration="500"
             data-aos-once="true"
             data-aos-anchor-placement="top-bottom"
-            className="mb-4 p-2 overflow-auto shadow-md border dark:border-black rounded-xl bg-white dark:bg-hexo-black-gray">
+            className="mb-4 p-2 overflow-auto shadow-sm border border-brand-line dark:border-brand-dark-line rounded-xl bg-brand-surface dark:bg-brand-dark-surface">
             <div className="text-sm flex flex-nowrap justify-between">
-                <div className="font-light text-gray-600  dark:text-gray-200">
+                <div className="font-light text-brand-ink-soft dark:text-brand-dark-ink">
                     <i className="mx-2 fas fa-bullhorn" />{notice?.title || locale.COMMON.ANNOUNCEMENT}
                 </div>
             </div>

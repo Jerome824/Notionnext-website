@@ -14,10 +14,10 @@ const SideBar = (props) => {
   const { siteInfo } = props
 
   return (
-      <div id='side-bar' className='bg-[#FAF7F2] dark:bg-[#121016] min-h-full'>
-          <div className="mh-48 w-full bg-[#461D6E] border-b-2 border-[#FDB927]">
+      <div id='side-bar' className='bg-brand-canvas dark:bg-brand-dark-canvas min-h-full'>
+          <div className="mh-48 w-full bg-brand-purple border-b-2 border-brand-gold">
               <div className='mx-5 pt-6 pb-4'>
-                  <LazyImage src={siteInfo?.icon} className='cursor-pointer rounded-full border-2 border-[#FDB927]/70' width={80} height={80} alt={siteConfig('AUTHOR')} />
+                  <LazyImage src={siteInfo?.icon} className='cursor-pointer rounded-full border-2 border-brand-gold/70' width={80} height={80} alt={siteConfig('AUTHOR')} />
                   <div className='editorial-display text-white text-xl my-1.5 font-medium'>{siteConfig('TITLE')}</div>
                   <div className='text-xs my-1 text-white/80 leading-relaxed'>{siteConfig('DESCRIPTION')}</div>
               </div>

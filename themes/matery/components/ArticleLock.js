@@ -46,7 +46,7 @@ export const ArticleLock = props => {
           />
           <div
             onClick={() => { void submitPassword() }}
-            className='flex items-center justify-center whitespace-nowrap cursor-pointer px-4 leading-10 bg-[#461D6E] hover:bg-[#351454] text-white rounded-r duration-300 select-none'>
+            className='flex items-center justify-center whitespace-nowrap cursor-pointer px-4 leading-10 bg-brand-purple hover:bg-brand-purple-hover text-white rounded-r duration-300 select-none'>
             <i className='duration-200 cursor-pointer fas fa-key' />
             <span className='ml-1'>{locale.COMMON.SUBMIT}</span>
           </div>

@@ -11,8 +11,8 @@ const TagItemMiddle = ({ tag, selected = false }) => {
       passHref
       className={`inline-block max-w-full cursor-pointer break-words rounded-full px-3.5 py-1 text-sm leading-5 duration-200 border ${
         selected
-          ? 'bg-[#1B1917] text-[#FDB927] border-[#1B1917]'
-          : 'bg-[#461D6E] text-white border-[#461D6E] hover:bg-[#351454]'
+          ? 'bg-brand-ink text-brand-gold border-brand-ink'
+          : 'bg-brand-purple text-white border-brand-purple hover:bg-brand-purple-hover'
       }`}
     >
       <span className='font-normal'>

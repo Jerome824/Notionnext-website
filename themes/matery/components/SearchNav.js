@@ -28,15 +28,15 @@ export default function SearchNave(props) {
             <SearchInput cRef={cRef} {...props} />
             {/* 分类 */}
             <Card className="w-full mt-4">
-                <div className="dark:text-gray-200 mb-5 mx-3">
-                    <i className="mr-4 fas fa-th text-[#461D6E] dark:text-[#FDB927]" />
+                <div className="dark:text-brand-dark-ink mb-5 mx-3">
+                    <i className="mr-4 fas fa-th text-brand-purple dark:text-brand-gold" />
                     {locale.COMMON.CATEGORY}:
                 </div>
                 <div id="category-list" className="duration-200 flex flex-wrap mx-8">
                     {categoryOptions?.map(category => {
                       return (
                             <SmartLink key={category.name} href={`/category/${category.name}`} passHref legacyBehavior>
-                                <div className={' duration-300 dark:hover:text-white rounded-lg px-5 cursor-pointer py-2 hover:bg-[#461D6E] hover:text-white'}>
+                                <div className={' duration-300 dark:hover:text-white rounded-lg px-5 cursor-pointer py-2 hover:bg-brand-purple hover:text-white'}>
                                     <i className="mr-4 fas fa-folder" /> {translateLabel(category.name, lang)}({category.count})
                                 </div>
                             </SmartLink>
