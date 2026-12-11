@@ -34,7 +34,7 @@ const BlogPostCard = ({ index, post, showSummary, siteInfo }) => {
       data-aos-delay={delay}
       data-aos-once='true'
       data-aos-anchor-placement='top-bottom'
-      className='w-full h-full mb-4 overflow-hidden rounded-lg border border-brand-line bg-brand-surface shadow-sm transition-all duration-300 hover:-translate-y-1 hover:border-brand-purple hover:shadow-[0_12px_28px_rgba(70,29,110,0.08)] dark:border-brand-dark-line dark:bg-brand-dark-surface dark:hover:border-brand-gold'>
+      className='w-full h-full mb-4 overflow-hidden rounded-lg border border-brand-line bg-brand-surface shadow-brand-sm transition-all duration-300 hover:-translate-y-1 hover:border-brand-purple-700 hover:shadow-brand-md active:scale-[0.99] dark:border-brand-dark-line dark:bg-brand-dark-surface dark:hover:border-brand-dark-purple-border'>
       {/* 卡片主体 */}
       <header className='group flex flex-col h-full justify-between'>
         {/* 头部图片 填充卡片 */}
@@ -70,12 +70,12 @@ const BlogPostCard = ({ index, post, showSummary, siteInfo }) => {
               </p>
             )}
 
-            <div className='text-brand-ink-muted font-mono justify-between items-center flex my-2 pt-2 border-t border-brand-line/70 dark:border-brand-dark-line dark:text-brand-dark-ink-soft text-xs'>
+            <div className='text-brand-ink-muted font-mono tabular-nums justify-between items-center flex my-2 pt-2 border-t border-brand-line/70 dark:border-brand-dark-line dark:text-brand-dark-ink-soft text-xs'>
               <div className='flex items-center'>
                 <SmartLink
                   href={`/archive#${formatDateFmt(post?.publishDate, 'yyyy-MM')}`}
                   passHref
-                  className='hover:text-brand-purple dark:hover:text-brand-gold hover:underline cursor-pointer leading-4 mr-3'>
+                  className='hover:text-brand-purple-700 dark:hover:text-brand-dark-gold hover:underline cursor-pointer leading-4 mr-3'>
                   <i className='far fa-clock mr-1' />
                   {post.date?.start_date || post.lastEditedDay}
                 </SmartLink>
@@ -88,7 +88,7 @@ const BlogPostCard = ({ index, post, showSummary, siteInfo }) => {
                 <SmartLink
                   href={`/category/${post.category}`}
                   passHref
-                  className='cursor-pointer font-medium text-brand-purple dark:text-brand-gold hover:underline transform'>
+                  className='cursor-pointer font-medium text-brand-purple-700 dark:text-brand-dark-purple hover:underline active:scale-[0.98] transform'>
                   <i className='mr-1 far fa-folder' />
                   {translateLabel(post.category, lang)}
                 </SmartLink>

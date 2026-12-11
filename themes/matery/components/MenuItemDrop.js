@@ -48,12 +48,12 @@ export const MenuItemDrop = ({ link }) => {
       {hasSubMenu && (
         <ul
           style={{ backdropFilter: 'blur(8px)' }}
-          className={`${show ? 'visible opacity-100 top-12 pointer-events-auto' : 'invisible opacity-0 top-20 pointer-events-none'} drop-shadow-md overflow-hidden rounded-lg border border-brand-line dark:border-brand-dark-line bg-brand-surface dark:bg-brand-dark-surface transition-all duration-300 z-20 absolute block`}>
+          className={`${show ? 'visible opacity-100 top-12 pointer-events-auto' : 'invisible opacity-0 top-20 pointer-events-none'} shadow-brand-md overflow-hidden rounded-lg border border-brand-line dark:border-brand-dark-line bg-brand-surface dark:bg-brand-dark-surface transition-all duration-300 z-20 absolute block`}>
           {link.subMenus.map((sLink, index) => {
             return (
               <li
                 key={index}
-                className='cursor-pointer hover:bg-brand-purple text-brand-ink dark:text-brand-dark-ink hover:text-white tracking-wide transition-all duration-200 py-1.5 pr-6 pl-3'>
+                className='cursor-pointer hover:bg-brand-purple-800 active:bg-brand-purple-900 text-brand-ink dark:text-brand-dark-ink hover:text-white tracking-wide transition-all duration-200 py-1.5 pr-6 pl-3'>
                 <SmartLink href={sLink.href} target={link?.target}>
                   <span className='text-sm text-nowrap font-normal'>
                     {link?.icon && <i className={sLink?.icon}> &nbsp; </i>}

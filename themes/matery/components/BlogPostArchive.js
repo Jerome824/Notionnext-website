@@ -23,14 +23,14 @@ const BlogPostArchive = ({ posts = [], archiveTitle }) => {
             return (
               <li
                 key={post.id}
-                className='border-l-2 border-brand-line p-1 text-xs md:text-base items-center hover:scale-x-105 hover:border-brand-purple dark:hover:border-brand-gold dark:border-brand-purple transform duration-500'>
+                className='border-l-2 border-brand-line p-1 text-xs md:text-base items-center hover:scale-[1.01] hover:border-brand-purple-700 dark:hover:border-brand-dark-purple dark:border-brand-dark-line transform duration-300'>
                 <div id={post?.publishDay}>
-                  <span className='text-brand-ink-muted dark:text-brand-dark-ink-soft font-mono'>{post.date?.start_date}</span>{' '}
+                  <span className='text-brand-ink-muted dark:text-brand-dark-ink-soft font-mono tabular-nums'>{post.date?.start_date}</span>{' '}
                   &nbsp;
                   <SmartLink
                     href={post?.href}
                     passHref
-                    className='dark:text-brand-dark-ink dark:hover:text-brand-gold overflow-x-hidden hover:underline hover:text-brand-purple cursor-pointer text-brand-ink'>
+                    className='dark:text-brand-dark-ink dark:hover:text-brand-dark-gold overflow-x-hidden hover:underline hover:text-brand-purple-700 cursor-pointer text-brand-ink'>
                     {post.title}
                   </SmartLink>
                 </div>

@@ -39,10 +39,10 @@ const SocialButton = () => {
 
   // 单个图标的通用样式：40px 圆形容器 + 居中，与其它悬浮按钮一致
   const iconWrapperCls =
-    'flex justify-center items-center w-10 h-10 hover:bg-brand-purple-hover dark:hover:bg-brand-purple'
+    'flex justify-center items-center w-10 h-10 hover:bg-brand-purple-800 active:bg-brand-purple-900 dark:hover:bg-brand-purple-700'
 
   return (
-    <div className='flex flex-col items-center w-10 transform hover:scale-105 duration-200 text-white text-center bg-brand-purple rounded-full dark:bg-brand-dark-surface dark:border dark:border-brand-dark-line cursor-pointer overflow-hidden select-none shadow-md'>
+    <div className='flex flex-col items-center w-10 transform hover:scale-105 active:scale-95 duration-200 text-white text-center bg-brand-purple-700 rounded-full dark:bg-brand-dark-surface dark:border dark:border-brand-dark-line cursor-pointer overflow-hidden select-none shadow-brand-md'>
       {!show && (
         <i
           onClick={toggleShow}

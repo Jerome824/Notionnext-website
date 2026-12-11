@@ -28,8 +28,8 @@ const PaginationSimple = ({ page, totalPage }) => {
         <button
           rel="prev"
           className={`${
-            currentPage === 1 ? 'opacity-20 bg-brand-surface-alt text-brand-ink-muted pointer-events-none ' : 'block text-white bg-brand-purple hover:bg-brand-purple-hover'
-          } duration-200 px-3.5 py-2 hover:border-black rounded-full`} >
+            currentPage === 1 ? 'opacity-30 bg-brand-surface-alt text-brand-ink-muted pointer-events-none ' : 'block text-white bg-brand-purple-700 hover:bg-brand-purple-800 active:bg-brand-purple-900 active:scale-[0.98]'
+          } duration-200 px-3.5 py-2 shadow-brand-sm rounded-full`} >
           <i className='fas fa-angle-left text-2xl'/>
         </button>
       </SmartLink>
@@ -43,8 +43,8 @@ const PaginationSimple = ({ page, totalPage }) => {
         <button
           rel="next"
           className={`${
-            +showNext ? 'text-white bg-brand-purple hover:bg-brand-purple-hover ' : ' opacity-20 bg-brand-surface-alt text-brand-ink-muted pointer-events-none '
-          } duration-200 px-4 py-2 hover:border-black rounded-full`}
+            +showNext ? 'text-white bg-brand-purple-700 hover:bg-brand-purple-800 active:bg-brand-purple-900 active:scale-[0.98] ' : ' opacity-30 bg-brand-surface-alt text-brand-ink-muted pointer-events-none '
+          } duration-200 px-4 py-2 shadow-brand-sm rounded-full`}
         >
           <i className='fas fa-angle-right text-2xl'/>
         </button>

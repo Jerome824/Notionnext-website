@@ -166,7 +166,7 @@ const NotionComments = ({ postId }) => {
           level === 0 ? 'border-b' : 'border-l pl-3 sm:pl-4'
         }`}
       >
-        <div className='flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-[#461D6E] text-sm font-semibold text-white dark:bg-[#6f35a8] dark:text-white'>
+        <div className='flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-brand-purple-700 text-sm font-semibold text-white dark:bg-brand-purple-600 dark:text-white'>
           {getInitial(comment.author)}
         </div>
         <div className='min-w-0 flex-1'>
@@ -186,7 +186,7 @@ const NotionComments = ({ postId }) => {
           <div className='mt-2 flex flex-wrap items-center gap-3 text-sm'>
             <button
               type='button'
-              className='text-[#461D6E] hover:underline dark:text-[#c79bf2]'
+              className='text-brand-purple-700 hover:text-brand-purple-800 hover:underline active:scale-[0.98] transition-transform dark:text-brand-dark-purple dark:hover:text-brand-dark-gold'
               onClick={() => startReply(comment)}
             >
               Reply · 回复
@@ -226,7 +226,7 @@ const NotionComments = ({ postId }) => {
 
   return (
     <div className='space-y-5'>
-      <section className='rounded-lg border border-gray-200 bg-white/70 p-4 dark:border-gray-700 dark:bg-gray-900/40'>
+      <section className='rounded-lg border border-brand-line bg-brand-surface p-4 shadow-brand-sm dark:border-brand-dark-line dark:bg-brand-dark-surface/80'>
         <div className='mb-3 flex items-center justify-between gap-3'>
           <h3 className='text-base font-semibold text-gray-900 dark:text-gray-100'>
             Comments · 留言
@@ -263,7 +263,7 @@ const NotionComments = ({ postId }) => {
         >
           <textarea
             ref={contentRef}
-            className='w-full rounded-md border border-gray-300 bg-transparent p-3 text-sm outline-none transition-colors focus:border-[#461D6E] focus:ring-1 focus:ring-[#FDB927] dark:border-gray-600 dark:focus:border-[#c79bf2]'
+            className='w-full rounded-md border border-brand-line bg-transparent p-3 text-sm outline-none transition-colors focus:border-brand-purple-700 focus:ring-2 focus:ring-brand-purple-700/15 dark:border-brand-dark-line dark:focus:border-brand-dark-purple dark:focus:ring-brand-dark-purple/25'
             maxLength={2000}
             onChange={event => setContent(event.target.value)}
             placeholder={
@@ -289,7 +289,7 @@ const NotionComments = ({ postId }) => {
             }`}
           >
             <input
-              className='min-w-0 rounded-md border border-gray-300 bg-transparent p-2 text-sm outline-none transition-colors focus:border-[#461D6E] focus:ring-1 focus:ring-[#FDB927] dark:border-gray-600 dark:focus:border-[#c79bf2]'
+              className='min-w-0 rounded-md border border-brand-line bg-transparent p-2 text-sm outline-none transition-colors focus:border-brand-purple-700 focus:ring-2 focus:ring-brand-purple-700/15 dark:border-brand-dark-line dark:focus:border-brand-dark-purple dark:focus:ring-brand-dark-purple/25'
               maxLength={40}
               onChange={event => setNickname(event.target.value)}
               placeholder='Nickname · 昵称'
@@ -297,7 +297,7 @@ const NotionComments = ({ postId }) => {
             />
             {!anonymousMode && (
               <input
-                className='min-w-0 rounded-md border border-gray-300 bg-transparent p-2 text-sm outline-none transition-colors focus:border-[#461D6E] focus:ring-1 focus:ring-[#FDB927] dark:border-gray-600 dark:focus:border-[#c79bf2]'
+                className='min-w-0 rounded-md border border-brand-line bg-transparent p-2 text-sm outline-none transition-colors focus:border-brand-purple-700 focus:ring-2 focus:ring-brand-purple-700/15 dark:border-brand-dark-line dark:focus:border-brand-dark-purple dark:focus:ring-brand-dark-purple/25'
                 maxLength={254}
                 onChange={event => setAuthor(event.target.value)}
                 placeholder='Email (kept private) · 邮箱（不会公开）'
@@ -308,7 +308,7 @@ const NotionComments = ({ postId }) => {
             )}
             <button
               type='submit'
-              className='rounded-md bg-[#461D6E] px-4 py-2 text-sm font-medium text-white transition-colors hover:bg-[#351454] disabled:opacity-60 dark:bg-[#5c2a8c] dark:hover:bg-[#461D6E]'
+              className='rounded-md bg-brand-purple-700 px-4 py-2 text-sm font-medium text-white shadow-brand-sm transition-all duration-150 hover:bg-brand-purple-800 hover:text-brand-gold active:bg-brand-purple-900 active:scale-[0.98] disabled:cursor-not-allowed disabled:opacity-50 dark:bg-brand-purple-600 dark:hover:bg-brand-purple-700 dark:hover:text-brand-dark-gold'
               disabled={submitting}
             >
               {submitting
@@ -328,8 +328,11 @@ const NotionComments = ({ postId }) => {
       )}
 
       {error && (
-        <div className='flex items-center justify-between gap-3 rounded-md border border-red-200 bg-red-50 p-3 text-sm text-red-700 dark:border-red-900 dark:bg-red-950 dark:text-red-200'>
-          <span>{error}</span>
+        <div role='alert' className='flex items-center justify-between gap-3 rounded-md border border-red-200 bg-red-50 p-3 text-sm text-red-700 dark:border-red-900 dark:bg-red-950 dark:text-red-200'>
+          <span className='inline-flex items-center gap-2'>
+            <svg className='h-4 w-4 shrink-0' viewBox='0 0 24 24' fill='none' stroke='currentColor' strokeWidth='2' strokeLinecap='round' strokeLinejoin='round' aria-hidden='true'><circle cx='12' cy='12' r='10'/><line x1='12' y1='8' x2='12' y2='12'/><line x1='12' y1='16' x2='12.01' y2='16'/></svg>
+            <span>{error}</span>
+          </span>
           <button
             type='button'
             className='underline'

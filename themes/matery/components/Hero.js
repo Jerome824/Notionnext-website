@@ -82,7 +82,7 @@ const Hero = props => {
           onClick={() => {
             window.scrollTo({ top: wrapperTop, behavior: 'smooth' })
           }}
-          className='mt-10 inline-flex items-center justify-center gap-2.5 px-7 py-3 min-w-[11rem] rounded-full border border-white/40 bg-brand-purple/80 backdrop-blur-md text-sm font-semibold tracking-wide text-white shadow-lg cursor-pointer transition-all duration-300 hover:bg-brand-purple hover:border-brand-gold hover:text-brand-gold active:scale-95 z-40'
+          className='mt-10 inline-flex items-center justify-center gap-2.5 px-7 py-3 min-w-[11rem] rounded-full border border-white/40 bg-brand-purple-700/85 backdrop-blur-md text-sm font-semibold tracking-wide text-white shadow-brand-lg cursor-pointer transition-all duration-200 hover:bg-brand-purple-800 hover:border-brand-gold hover:text-brand-gold active:bg-brand-purple-900 active:scale-[0.98] z-40'
         >
           <i className='animate-bounce fas fa-angle-double-down text-xs' />
           <span>

@@ -35,12 +35,12 @@ export default function LangSwitcher({ variant = 'header', isTransparent = false
         type='button'
         onClick={handleToggle}
         aria-label={isZh ? 'Switch to English' : '切换至中文'}
-        className='w-full flex items-center justify-between px-5 py-3 text-sm font-medium border-b border-brand-line dark:border-brand-dark-line text-brand-ink dark:text-brand-dark-ink hover:bg-brand-purple/5 dark:hover:bg-white/5 transition-colors'>
+        className='w-full flex items-center justify-between px-5 py-3 text-sm font-medium border-b border-brand-line dark:border-brand-dark-line text-brand-ink dark:text-brand-dark-ink hover:bg-brand-purple-50 dark:hover:bg-white/5 active:scale-[0.99] transition-all'>
         <span className='flex items-center gap-2'>
-          <i className='fas fa-globe text-brand-purple dark:text-brand-gold' />
+          <i className='fas fa-globe text-brand-purple-700 dark:text-brand-dark-purple' />
           <span>{isZh ? '语言 / Language' : 'Language / 语言'}</span>
         </span>
-        <span className='px-2.5 py-0.5 rounded-full text-xs font-mono font-semibold border border-brand-purple/25 bg-brand-purple/10 text-brand-purple dark:border-brand-gold/40 dark:bg-brand-gold/15 dark:text-brand-gold'>
+        <span className='px-2.5 py-0.5 rounded-full text-xs font-mono font-semibold border border-brand-purple-200 bg-brand-purple-50 text-brand-purple-700 dark:border-brand-dark-purple-border dark:bg-brand-purple-900/50 dark:text-brand-dark-purple'>
           {isZh ? 'EN' : '中文'}
         </span>
       </button>
@@ -53,10 +53,10 @@ export default function LangSwitcher({ variant = 'header', isTransparent = false
       onClick={handleToggle}
       title={isZh ? 'Switch to English' : '切换至中文'}
       aria-label={isZh ? 'Switch to English' : '切换至中文'}
-      className={`inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-mono font-semibold tracking-wide border transition-all duration-200 cursor-pointer ${
+      className={`inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-mono font-semibold tracking-wide border transition-all duration-200 active:scale-[0.98] cursor-pointer ${
         isTransparent
           ? 'border-white/35 bg-white/10 text-white hover:bg-white/20 hover:border-brand-gold'
-          : 'border-brand-purple/25 bg-brand-purple/5 text-brand-purple hover:bg-brand-purple hover:text-white dark:border-brand-gold/35 dark:bg-brand-gold/10 dark:text-brand-gold dark:hover:bg-brand-gold dark:hover:text-brand-ink'
+          : 'border-brand-purple-200 bg-brand-purple-50 text-brand-purple-700 hover:bg-brand-purple-800 hover:text-white dark:border-brand-dark-purple-border dark:bg-brand-purple-900/50 dark:text-brand-dark-purple dark:hover:bg-brand-dark-gold dark:hover:text-brand-ink'
       }`}>
       <i className='fas fa-globe text-[11px]' />
       <span>{isZh ? 'EN' : '中文'}</span>

@@ -80,7 +80,7 @@ const ReadingHome = ({
         >
           <a
             href='/rss/feed.xml'
-            className='inline-flex items-center gap-2 font-medium text-brand-purple hover:text-brand-purple-hover dark:text-brand-gold dark:hover:text-white'
+            className='inline-flex items-center gap-2 font-medium text-brand-purple-700 hover:text-brand-purple-800 active:scale-[0.98] transition-all dark:text-brand-dark-purple dark:hover:text-brand-dark-gold'
           >
             <IconRss aria-hidden='true' size={18} stroke={1.8} />
             {copy.rssLabel}
@@ -113,11 +113,11 @@ const TopicGrid = ({ copy, topics }) => {
         <SmartLink
           key={topic.name}
           href={`/category/${encodeURIComponent(topic.name)}`}
-          className='group flex min-h-28 items-start justify-between gap-4 rounded-lg border border-brand-line bg-brand-surface p-5 shadow-sm transition hover:-translate-y-1 hover:border-brand-purple hover:shadow-md dark:border-brand-dark-line dark:bg-brand-dark-surface dark:hover:border-brand-gold'
+          className='group flex min-h-28 items-start justify-between gap-4 rounded-lg border border-brand-line bg-brand-surface p-5 shadow-brand-sm transition hover:-translate-y-1 hover:border-brand-purple-700 hover:shadow-brand-md active:scale-[0.98] dark:border-brand-dark-line dark:bg-brand-dark-surface dark:hover:border-brand-dark-purple-border'
         >
           <span className='min-w-0'>
             <span className='flex items-center gap-2 font-semibold text-brand-ink dark:text-white'>
-              <span className='flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-brand-purple/10 text-brand-purple dark:bg-brand-purple/40 dark:text-brand-gold'>
+              <span className='flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-brand-purple-50 text-brand-purple-700 dark:bg-brand-purple-900/50 dark:text-brand-dark-purple'>
                 <IconFolder aria-hidden='true' size={16} stroke={1.8} />
               </span>
               <span className='break-words'>{topic.name}</span>

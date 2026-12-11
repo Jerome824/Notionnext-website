@@ -17,9 +17,9 @@ const CategoryGroup = ({ currentCategory, categories }) => {
             href={`/category/${category.name}`}
             passHref
             className={(selected
-              ? 'hover:text-white dark:hover:text-white bg-brand-purple text-white '
-              : 'dark:text-brand-dark-ink-soft text-brand-ink-soft hover:text-white dark:hover:text-white hover:bg-brand-purple') +
-              ' rounded-md text-sm w-full items-center duration-300 px-2 cursor-pointer py-1 font-normal'}>
+              ? 'hover:text-white dark:hover:text-white bg-brand-purple-700 text-white '
+              : 'dark:text-brand-dark-ink-soft text-brand-ink-soft hover:text-white dark:hover:text-white hover:bg-brand-purple-800 ') +
+              ' rounded-md text-sm w-full items-center duration-200 active:scale-[0.98] px-2 cursor-pointer py-1 font-normal'}>
 
             <div> <i className={`mr-2 fas ${selected ? 'fa-folder-open' : 'fa-folder'}`} />{translateLabel(category.name, lang)}({category.count})</div>
 

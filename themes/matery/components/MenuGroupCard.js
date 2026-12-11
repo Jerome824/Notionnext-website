@@ -44,7 +44,7 @@ const MenuGroupCard = props => {
               className={
                 'py-1.5 my-1 px-2 duration-300 text-base justify-center items-center cursor-pointer'
               }>
-              <div className='w-full items-center justify-center hover:scale-105 duration-200 transform dark:hover:text-brand-gold hover:text-brand-purple'>
+              <div className='w-full items-center justify-center hover:scale-105 active:scale-95 duration-200 transform dark:hover:text-brand-dark-gold hover:text-brand-purple-700'>
                 <div className='text-center'>{link.name}</div>
                 <div className='text-center font-semibold'>{link.slot}</div>
               </div>

@@ -16,7 +16,7 @@ const PaginationNumber = ({ page, totalPage }) => {
   const pages = generatePages(pagePrefix, page, currentPage, totalPage)
 
   return (
-    <div className="mt-10 mb-5 flex justify-center items-end font-medium text-brand-ink duration-500 dark:text-brand-dark-ink py-3 space-x-2">
+    <div className="mt-10 mb-5 flex justify-center items-end font-medium tabular-nums text-brand-ink duration-300 dark:text-brand-dark-ink py-3 space-x-2">
         {/* 上一页 */}
         <SmartLink
           href={{
@@ -26,7 +26,7 @@ const PaginationNumber = ({ page, totalPage }) => {
             query: router.query.s ? { s: router.query.s } : {}
           }}
           rel="prev"
-          className={`${currentPage === 1 ? 'invisible' : 'block'} pb-0.5 border-transparent dark:border-brand-purple hover:border-brand-purple dark:hover:border-brand-gold w-6 text-center cursor-pointer duration-200 hover:font-bold`}>
+          className={`${currentPage === 1 ? 'invisible' : 'block'} pb-0.5 border-transparent dark:border-brand-dark-line hover:border-brand-purple-700 dark:hover:border-brand-dark-gold active:scale-[0.98] w-6 text-center cursor-pointer duration-200 hover:font-bold`}>
 
           <i className="fas fa-angle-left" />
 
@@ -41,7 +41,7 @@ const PaginationNumber = ({ page, totalPage }) => {
             query: router.query.s ? { s: router.query.s } : {}
           }}
           rel="next"
-          className={`${+showNext ? 'block' : 'invisible'} pb-0.5 border-b border-brand-purple/40 dark:border-brand-purple hover:border-brand-purple dark:hover:border-brand-gold w-6 text-center cursor-pointer duration-500 hover:font-bold`}>
+          className={`${+showNext ? 'block' : 'invisible'} pb-0.5 border-b border-brand-purple-200 dark:border-brand-dark-line hover:border-brand-purple-700 dark:hover:border-brand-dark-gold active:scale-[0.98] w-6 text-center cursor-pointer duration-200 hover:font-bold`}>
 
           <i className="fas fa-angle-right" />
 
@@ -58,9 +58,9 @@ function getPageElement(page, currentPage, pagePrefix) {
       passHref
       className={
           (page + '' === currentPage + ''
-            ? 'font-bold bg-brand-purple dark:bg-brand-gold text-white dark:text-brand-ink rounded '
-            : 'border-b duration-500 border-brand-purple/35 hover:border-brand-purple ') +
-          ' border-transparent dark:border-brand-purple dark:hover:border-brand-gold cursor-pointer pb-0.5 w-6 text-center font-light hover:font-bold'
+            ? 'font-bold bg-brand-purple-700 dark:bg-brand-dark-gold text-white dark:text-brand-ink rounded '
+            : 'border-b duration-200 border-brand-purple-200 hover:border-brand-purple-700 ') +
+          ' border-transparent dark:border-brand-dark-line dark:hover:border-brand-dark-gold active:scale-[0.98] cursor-pointer pb-0.5 w-6 text-center font-normal hover:font-bold'
       }>
 
       {page}

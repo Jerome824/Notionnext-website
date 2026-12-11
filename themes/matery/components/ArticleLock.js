@@ -42,11 +42,11 @@ export const ArticleLock = props => {
               }
             }}
             ref={passwordInputRef}
-            className='outline-none flex-1 min-w-0 text-sm pl-5 rounded-l transition focus:shadow-lg font-light leading-10 bg-gray-100 dark:bg-gray-500'
+            className='outline-none flex-1 min-w-0 text-sm pl-5 rounded-l border border-brand-line transition focus:border-brand-purple-700 leading-10 bg-brand-surface-alt dark:bg-brand-dark-surface dark:border-brand-dark-line dark:text-brand-dark-ink'
           />
           <div
             onClick={() => { void submitPassword() }}
-            className='flex items-center justify-center whitespace-nowrap cursor-pointer px-4 leading-10 bg-brand-purple hover:bg-brand-purple-hover text-white rounded-r duration-300 select-none'>
+            className='flex items-center justify-center whitespace-nowrap cursor-pointer px-4 leading-10 bg-brand-purple-700 hover:bg-brand-purple-800 active:bg-brand-purple-900 active:scale-[0.98] text-white rounded-r duration-200 select-none'>
             <i className='duration-200 cursor-pointer fas fa-key' />
             <span className='ml-1'>{locale.COMMON.SUBMIT}</span>
           </div>

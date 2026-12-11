@@ -175,7 +175,7 @@ const LayoutSearch = props => {
         search: keyword,
         target: {
           element: 'span',
-          className: 'text-brand-purple dark:text-brand-gold font-semibold border-b border-dashed'
+          className: 'text-brand-purple-700 dark:text-brand-dark-purple font-semibold border-b border-dashed'
         }
       })
     }
@@ -339,7 +339,7 @@ const Layout404 = props => {
     <>
       <div className='text-brand-ink w-full h-screen text-center justify-center content-center items-center flex flex-col'>
         <div className='dark:text-brand-dark-ink'>
-          <h2 className='inline-block border-r-2 border-brand-purple dark:border-brand-gold mr-2 px-3 py-2 align-top'>
+          <h2 className='inline-block border-r-2 border-brand-line dark:border-brand-dark-line mr-2 px-3 py-2 align-top'>
             404
           </h2>
           <div className='inline-block text-left h-32 leading-10 items-center'>
@@ -371,7 +371,7 @@ const LayoutCategoryIndex = props => {
                 href={`/category/${e.name}`}
                 passHref
                 legacyBehavior>
-                <div className='duration-300 text-md whitespace-nowrap dark:hover:text-brand-gold px-5 cursor-pointer py-2 hover:text-brand-purple'>
+                <div className='duration-200 text-md whitespace-nowrap dark:hover:text-brand-dark-gold px-5 cursor-pointer py-2 hover:text-brand-purple-700 active:scale-[0.98]'>
                   <i className={'mr-4 fas fa-folder'} /> {translateLabel(e.name, lang)}({e.count})
                 </div>
               </SmartLink>
@@ -392,8 +392,8 @@ const LayoutTagIndex = props => {
   const { tagOptions } = props
   const { locale } = useGlobal()
   return (
-    <div id='inner-wrapper' className='w-full drop-shadow-xl'>
-      <div className='mt-8 rounded-md mx-3 px-5 lg:border lg:border-brand-line lg:rounded-xl lg:px-2 lg:py-4 bg-brand-surface dark:bg-brand-dark-surface dark:border-brand-dark-line'>
+    <div id='inner-wrapper' className='w-full'>
+      <div className='shadow-brand-md mt-8 rounded-md mx-3 px-5 lg:border lg:border-brand-line lg:rounded-xl lg:px-2 lg:py-4 bg-brand-surface dark:bg-brand-dark-surface dark:border-brand-dark-line'>
         <div className='dark:text-brand-dark-ink py-5 text-center  text-2xl'>
           <i className='fas fa-tags' /> {locale.COMMON.TAGS}
         </div>

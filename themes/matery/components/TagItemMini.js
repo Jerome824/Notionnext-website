@@ -10,11 +10,11 @@ const TagItemMini = ({ tag, selected = false }) => {
       key={tag.name}
       href={selected ? '/' : `/tag/${encodeURIComponent(tag.name)}`}
       passHref
-      className={`cursor-pointer inline-block rounded-full duration-200
+      className={`cursor-pointer inline-block rounded-full duration-200 active:scale-[0.98]
         mr-1.5 py-0.5 px-2.5 text-xs whitespace-nowrap border ${
           selected
-            ? 'bg-brand-purple text-brand-gold border-brand-purple'
-            : 'bg-brand-purple/8 text-brand-purple border-brand-purple/20 hover:bg-brand-purple hover:text-white dark:bg-brand-purple/50 dark:text-brand-dark-ink dark:border-brand-gold/30'
+            ? 'bg-brand-purple-700 text-brand-gold border-brand-purple-700'
+            : 'bg-brand-purple-50 text-brand-purple-700 border-brand-purple-200 hover:bg-brand-purple-800 hover:text-white dark:bg-brand-purple-900/50 dark:text-brand-dark-purple dark:border-brand-dark-purple-border dark:hover:bg-brand-purple-700'
         }`}>
 
       <div className='font-medium'>{selected && <i className='mr-1 fa-tag'/>} {label + (tag.count ? `(${tag.count})` : '')} </div>

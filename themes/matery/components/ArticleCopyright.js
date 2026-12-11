@@ -27,7 +27,7 @@ export default function ArticleCopyright({ post }) {
 
   return (
     <section className='dark:text-brand-dark-ink mt-6 mx-1 '>
-      <ul className='overflow-x-auto whitespace-nowrap text-sm dark:bg-brand-dark-surface bg-brand-footer p-5 leading-8 border-l-2 border-brand-purple dark:border-brand-gold rounded-r-md'>
+      <ul className='overflow-x-auto whitespace-nowrap text-sm dark:bg-brand-dark-surface bg-brand-footer p-5 leading-8 border-l-2 border-brand-line dark:border-brand-dark-line rounded-r-md'>
         <li>
           <strong className='mr-2'>{locale.COMMON.AUTHOR}:</strong>
           <SmartLink href={'/about'} className='hover:underline'>

@@ -14,6 +14,17 @@ const Style = () => {
         --lakers-purple-deep: #2a1042;
         --lakers-gold: #fdb927;
         --lakers-gold-deep: #b45309;
+        --purple-50: #f7f3fc;
+        --purple-100: #ede5f8;
+        --purple-200: #dbc9f2;
+        --purple-300: #c49bf2;
+        --purple-400: #a26be2;
+        --purple-500: #7e41c7;
+        --purple-600: #632d9b;
+        --purple-700: #461d6e;
+        --purple-800: #351454;
+        --purple-900: #2a1042;
+        --purple-950: #180729;
         --sc-canvas: #faf7f2;
         --sc-surface: #ffffff;
         --sc-surface-alt: #f3efe6;
@@ -24,8 +35,11 @@ const Style = () => {
         --sc-ink-muted: #726c62;
         --sc-dark-canvas: #0e0d12;
         --sc-dark-surface: #16141c;
+        --sc-dark-line: #2a2633;
         --sc-dark-ink: #e7e5e4;
         --sc-dark-ink-soft: #a8a29e;
+        --sc-dark-gold: #eab949;
+        --sc-dark-purple: #c49bf2;
       }
 
       /* 底色 */
@@ -39,28 +53,49 @@ const Style = () => {
       }
 
       #theme-matery ::selection {
-        background-color: #ebd6ca;
-        color: #1b1917;
+        background-color: var(--purple-100);
+        color: var(--purple-900);
       }
 
       .dark #theme-matery ::selection {
-        background-color: #461d6e;
-        color: #fdb927;
+        background-color: var(--purple-700);
+        color: var(--sc-dark-gold);
       }
 
       #theme-matery :focus-visible {
-        outline: 2px solid #461d6e;
+        outline: 2px solid var(--purple-700);
         outline-offset: 2px;
       }
 
       .dark #theme-matery :focus-visible {
-        outline-color: #fdb927;
+        outline-color: var(--sc-dark-gold);
       }
 
       #theme-matery h1,
       #theme-matery h2,
       #theme-matery .editorial-display {
         font-family: 'Newsreader', 'Noto Serif SC', Georgia, serif;
+        font-optical-sizing: auto;
+        text-wrap: balance;
+      }
+
+      #theme-matery p,
+      #theme-matery li {
+        text-wrap: pretty;
+      }
+
+      #notion-article p {
+        max-width: 65ch;
+      }
+
+      #notion-article blockquote {
+        hanging-punctuation: first allow-end;
+      }
+
+      #theme-matery .tabular-nums,
+      #theme-matery time,
+      #theme-matery table {
+        font-variant-numeric: tabular-nums;
       }
 
       #theme-matery .menu-link {

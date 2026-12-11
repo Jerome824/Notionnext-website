@@ -57,11 +57,11 @@ const Progress = ({ targetRef, showPercent = true }) => {
   return (
     <div className="h-4 w-full rounded-full overflow-hidden bg-brand-surface-alt dark:bg-brand-dark-line">
       <div
-        className="h-4 bg-brand-purple dark:bg-brand-gold duration-200"
+        className="h-4 bg-brand-purple-700 dark:bg-brand-dark-gold duration-200"
         style={{ width: `${percent}%` }}
       >
         {showPercent && (
-          <div className="px-1.5 text-right text-white dark:text-brand-ink font-mono text-xs">{percent}%</div>
+          <div className="px-1.5 text-right text-white dark:text-brand-ink font-mono tabular-nums text-xs">{percent}%</div>
         )}
       </div>
     </div>

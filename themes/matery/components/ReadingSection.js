@@ -15,7 +15,7 @@ const ReadingSection = ({
       <header className='mb-6 flex flex-col gap-4 border-b border-brand-line pb-5 dark:border-brand-dark-line sm:flex-row sm:items-end sm:justify-between'>
         <div className='flex min-w-0 items-start gap-3'>
           {Icon && (
-            <span className='flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-brand-purple text-white shadow-md'>
+            <span className='flex h-10 w-10 shrink-0 items-center justify-center rounded-full border border-brand-line bg-brand-surface-alt text-brand-ink-soft shadow-brand-sm dark:border-brand-dark-line dark:bg-brand-dark-surface dark:text-brand-dark-ink-soft'>
               <Icon aria-hidden='true' size={20} stroke={1.8} />
             </span>
           )}
@@ -33,7 +33,7 @@ const ReadingSection = ({
         {href && linkLabel && (
           <SmartLink
             href={href}
-            className='inline-flex shrink-0 items-center gap-1 text-sm font-medium text-brand-purple hover:text-brand-purple-hover dark:text-brand-gold dark:hover:text-white'
+            className='inline-flex shrink-0 items-center gap-1 text-sm font-medium text-brand-purple-700 hover:text-brand-purple-800 active:scale-[0.98] transition-all dark:text-brand-dark-purple dark:hover:text-brand-dark-gold'
           >
             {linkLabel}
             <IconArrowRight aria-hidden='true' size={17} stroke={1.8} />

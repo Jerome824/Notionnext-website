@@ -63,8 +63,8 @@ const MenuList = props => {
               title={link.href}
               href={link.href}
               className={
-                'py-1.5 px-5 text-base justify-between hover:bg-brand-purple hover:text-white hover:shadow-sm cursor-pointer font-normal flex flex-nowrap items-center ' +
-                (selected ? 'bg-brand-surface-alt text-brand-purple dark:bg-brand-dark-surface dark:text-brand-gold' : ' ')
+                'py-1.5 px-5 text-base justify-between hover:bg-brand-purple-800 hover:text-white hover:shadow-brand-sm active:scale-[0.99] cursor-pointer font-normal flex flex-nowrap items-center ' +
+                (selected ? 'bg-brand-surface-alt text-brand-purple-700 dark:bg-brand-dark-surface dark:text-brand-dark-purple' : ' ')
               }>
               <div className='my-auto items-center justify-center flex '>
                 <i className={`${link.icon} w-4 text-center`} />

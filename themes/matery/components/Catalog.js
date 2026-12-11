@@ -82,14 +82,14 @@ const Catalog = ({ toc }) => {
               <a
                 key={id}
                 href={`#${id}`}
-                className={`notion-table-of-contents-item duration-300 transform font-light dark:text-brand-dark-ink
+                className={`notion-table-of-contents-item duration-200 transform font-normal dark:text-brand-dark-ink
             notion-table-of-contents-item-indent-level-${tocItem.indentLevel} catalog-item `}>
                 <span
                   style={{
                     display: 'inline-block',
                     marginLeft: tocItem.indentLevel * 16
                   }}
-                  className={`truncate ${activeSection === id ? 'font-bold text-brand-purple dark:text-brand-gold underline' : ''}`}>
+                  className={`truncate ${activeSection === id ? 'font-bold text-brand-purple-700 dark:text-brand-dark-purple underline' : ''}`}>
                   {tocItem.text}
                 </span>
               </a>

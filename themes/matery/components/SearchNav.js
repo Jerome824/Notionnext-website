@@ -29,14 +29,14 @@ export default function SearchNave(props) {
             {/* 分类 */}
             <Card className="w-full mt-4">
                 <div className="dark:text-brand-dark-ink mb-5 mx-3">
-                    <i className="mr-4 fas fa-th text-brand-purple dark:text-brand-gold" />
+                    <i className="mr-4 fas fa-th text-brand-ink-muted dark:text-brand-dark-ink-soft" />
                     {locale.COMMON.CATEGORY}:
                 </div>
                 <div id="category-list" className="duration-200 flex flex-wrap mx-8">
                     {categoryOptions?.map(category => {
                       return (
                             <SmartLink key={category.name} href={`/category/${category.name}`} passHref legacyBehavior>
-                                <div className={' duration-300 dark:hover:text-white rounded-lg px-5 cursor-pointer py-2 hover:bg-brand-purple hover:text-white'}>
+                                <div className={' duration-200 dark:hover:text-white rounded-lg px-5 cursor-pointer py-2 hover:bg-brand-purple-800 hover:text-white active:scale-[0.98]'}>
                                     <i className="mr-4 fas fa-folder" /> {translateLabel(category.name, lang)}({category.count})
                                 </div>
                             </SmartLink>

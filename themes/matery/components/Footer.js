@@ -19,12 +19,12 @@ const Footer = ({ title }) => {
       {/* <DarkModeButton/> */}
       <i className='fas fa-copyright' /> {`${copyrightDate}`}{' '}
       <span>
-        <span className='w-5 mx-1 text-center text-brand-purple dark:text-brand-gold'>
+        <span className='w-5 mx-1 text-center text-brand-ink-muted dark:text-brand-dark-ink-soft'>
           <i className='animate-pulse fas fa-heart' />
         </span>{' '}
         <a
           href={siteConfig('LINK')}
-          className='underline font-bold text-brand-ink hover:text-brand-purple dark:text-brand-dark-ink dark:hover:text-brand-gold'>
+          className='underline font-bold text-brand-ink hover:text-brand-purple-700 dark:text-brand-dark-ink dark:hover:text-brand-dark-gold'>
           {siteConfig('AUTHOR')}
         </a>
         .<br />
@@ -52,7 +52,7 @@ const Footer = ({ title }) => {
           Powered by{' '}
           <a
             href='https://github.com/notionnext-org/NotionNext'
-            className='underline hover:text-brand-purple dark:text-brand-dark-ink dark:hover:text-brand-gold'>
+            className='underline hover:text-brand-purple-700 dark:text-brand-dark-ink dark:hover:text-brand-dark-gold'>
             NotionNext {siteConfig('VERSION')}
           </a>
           {' · '}
@@ -60,7 +60,7 @@ const Footer = ({ title }) => {
             href='https://jeromelau.vercel.app/'
             target='_blank'
             rel='noopener noreferrer'
-            className='underline hover:text-brand-purple dark:text-brand-dark-ink dark:hover:text-brand-gold'>
+            className='underline hover:text-brand-purple-700 dark:text-brand-dark-ink dark:hover:text-brand-dark-gold'>
             Portfolio ↗
           </a>
           .
