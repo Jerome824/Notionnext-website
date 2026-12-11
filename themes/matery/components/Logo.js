@@ -49,7 +49,11 @@ const Logo = props => {
           <span className='inline-flex items-baseline gap-1.5 leading-none'>
             <span
               style={{ fontFamily: '"Permanent Marker", cursive' }}
-              className='text-[1.35rem] tracking-[0.01em] font-normal'
+              className={`text-[1.35rem] tracking-[0.01em] font-normal ${
+                isTransparent
+                  ? 'text-white'
+                  : 'text-brand-ink dark:text-brand-dark-ink'
+              }`}
             >
               Jerome
             </span>
