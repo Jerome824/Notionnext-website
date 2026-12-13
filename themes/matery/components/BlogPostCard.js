@@ -14,7 +14,14 @@ import TagItemMini from './TagItemMini'
  * @param {*} param0
  * @returns
  */
-const BlogPostCard = ({ index, post, showSummary, siteInfo }) => {
+const BlogPostCard = ({
+  index,
+  post,
+  showSummary,
+  siteInfo,
+  disableAos = false,
+  compact = false
+}) => {
   const { lang } = useGlobal()
   const showPreview =
     siteConfig('MATERY_POST_LIST_PREVIEW', null, CONFIG) && post.blockMap
@@ -26,21 +33,26 @@ const BlogPostCard = ({ index, post, showSummary, siteInfo }) => {
     siteConfig('MATERY_POST_LIST_COVER', null, CONFIG) &&
     post?.pageCoverThumbnail
   const delay = (index % 3) * 150
+  const aosProps = disableAos
+    ? {}
+    : {
+        'data-aos': 'zoom-in',
+        'data-aos-duration': '500',
+        'data-aos-delay': delay,
+        'data-aos-once': 'true',
+        'data-aos-anchor-placement': 'top-bottom'
+      }
 
   return (
     <div
-      data-aos='zoom-in'
-      data-aos-duration='500'
-      data-aos-delay={delay}
-      data-aos-once='true'
-      data-aos-anchor-placement='top-bottom'
-      className='w-full h-full mb-4 overflow-hidden rounded-lg border border-brand-line bg-brand-surface shadow-brand-sm transition-all duration-300 hover:-translate-y-1 hover:border-brand-purple-700 hover:shadow-brand-md active:scale-[0.99] dark:border-brand-dark-line dark:bg-brand-dark-surface dark:hover:border-brand-dark-purple-border'>
+      {...aosProps}
+      className={`w-full h-full ${compact ? '' : 'mb-4'} overflow-hidden rounded-lg border border-brand-line bg-brand-surface shadow-brand-sm transition-all duration-300 hover:-translate-y-1 hover:border-brand-purple-700 hover:shadow-brand-md active:scale-[0.99] dark:border-brand-dark-line dark:bg-brand-dark-surface dark:hover:border-brand-dark-purple-border`}>
       {/* 卡片主体 */}
       <header className='group flex flex-col h-full justify-between'>
         {/* 头部图片 填充卡片 */}
         {showPageCover && (
           <SmartLink href={post?.href} passHref legacyBehavior>
-            <div className='flex w-full h-52 relative duration-200 rounded-t-lg cursor-pointer transform overflow-hidden'>
+            <div className={`flex w-full ${compact ? 'h-44' : 'h-52'} relative duration-200 rounded-t-lg cursor-pointer transform overflow-hidden`}>
               <LazyImage
                 src={post?.pageCoverThumbnail}
                 alt={post.title}

@@ -71,6 +71,15 @@ const Style = () => {
         outline-color: var(--sc-dark-gold);
       }
 
+      /* 横向平滑滚动轨道：隐藏原生滚动条，由下方自定义紫金滚动条同步控制 */
+      .matery-h-track {
+        scrollbar-width: none;
+        -ms-overflow-style: none;
+      }
+      .matery-h-track::-webkit-scrollbar {
+        display: none;
+      }
+
       #theme-matery h1,
       #theme-matery h2,
       #theme-matery h3,

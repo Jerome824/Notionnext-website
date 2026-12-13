@@ -65,9 +65,11 @@ export async function getStaticProps(req) {
     false,
     props?.NOTION_CONFIG
   )
-  props.posts = props.allPages?.filter(
+  const allPublishedPosts = props.allPages?.filter(
     page => page.type === 'Post' && page.status === 'Published'
-  )
+  ) || []
+  props.posts = allPublishedPosts
+  props.allHomePosts = cleanPostSummaries(allPublishedPosts)
 
   // 处理分页
   const POST_LIST_STYLE = siteConfig(
