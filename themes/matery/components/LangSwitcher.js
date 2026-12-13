@@ -41,7 +41,7 @@ export default function LangSwitcher({ variant = 'header', isTransparent = false
           <span>{isZh ? '语言 / Language' : 'Language / 语言'}</span>
         </span>
         <span className='px-2.5 py-0.5 rounded-full text-xs font-mono font-semibold border border-brand-purple-200 bg-brand-purple-50 text-brand-purple-700 dark:border-brand-dark-purple-border dark:bg-brand-purple-900/50 dark:text-brand-dark-purple'>
-          {isZh ? 'EN' : '中文'}
+          {isZh ? 'EN' : 'CN'}
         </span>
       </button>
     )
@@ -59,7 +59,7 @@ export default function LangSwitcher({ variant = 'header', isTransparent = false
           : 'border-brand-purple-200 bg-brand-purple-50 text-brand-purple-700 hover:bg-brand-purple-800 hover:text-white dark:border-brand-dark-purple-border dark:bg-brand-purple-900/50 dark:text-brand-dark-purple dark:hover:bg-brand-dark-gold dark:hover:text-brand-ink'
       }`}>
       <i className='fas fa-globe text-[11px]' />
-      <span>{isZh ? 'EN' : '中文'}</span>
+      <span>{isZh ? 'EN' : 'CN'}</span>
     </button>
   )
 }
