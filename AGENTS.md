@@ -9,7 +9,7 @@ These invariants apply whenever modifying the NotionNext blog repository (`D:\Pr
 - **Zero-reload homepage horizontal shelf**: Keep `pages/index.js` passing `allHomePosts = cleanPostSummaries(allPublishedPosts)` to `themes/matery/components/BlogPostListPage.js` (`HorizontalPostShelf`, 2-row desktop / 1-row mobile 60fps draggable scrollbar) with `disableAos` enabled on `BlogPostCard` inside the horizontal track so off-screen horizontal cards never remain trapped at `opacity: 0`. Keep `PaginationSimple.js` intact for paginated/category/tag sub-routes.
 
 ## API Security, CORS & Vercel Quota Protection
-- **No wildcard CORS**: `/api/posts` and `/api/notion-comments` must enforce `isAllowedPostsOrigin` (`lib/api/postsSecurity.js`) returning `403` on disallowed `Origin` headers. Whenever the personal site or blog changes its Vercel project name or custom domain, immediately update `EXACT_ALLOWED_ORIGINS` and `PREVIEW_ORIGIN_RE`.
+- **No wildcard CORS**: `/api/posts` and `/api/notion-comments` must enforce `isAllowedPostsOrigin` (`lib/api/postsSecurity.js`) returning `403` on disallowed `Origin` headers. Whenever the personal site or blog changes its Vercel project name or custom domain, immediately update `EXACT_ALLOWED_ORIGINS` and `PREVIEW_ORIGIN_RE` (currently includes `.vercel.app` origins plus `jeromelau.loc.cc`, `www.jeromelau.loc.cc`, and `blog.jeromelau.loc.cc`).
 - **CDN cache discipline**: Keep `normalizePostsLimit` snapping `/api/posts` queries to `6` or `200` with `Cache-Control` / `CDN-Cache-Control` (`s-maxage=600, stale-while-revalidate=3600`); keep `GET /api/notion-comments` cached (`s-maxage=120`) and `POST` explicitly `Cache-Control: private, no-store`.
 
 ## Contacts, ShareBar & Built-in NotionComments
