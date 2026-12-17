@@ -1,6 +1,6 @@
 import { siteConfig } from '@/lib/config'
-import { useRef, useState } from 'react'
-import { handleEmailClick } from '@/lib/plugins/mailEncrypt'
+import { useMemo, useState } from 'react'
+import { resolveContactEmail } from '@/lib/plugins/mailEncrypt'
 
 /**
  * 社交联系方式按钮组 可折叠的组件
@@ -35,7 +35,10 @@ const SocialButton = () => {
   const CONTACT_BILIBILI = siteConfig('CONTACT_BILIBILI')
   const CONTACT_YOUTUBE = siteConfig('CONTACT_YOUTUBE')
 
-  const emailIcon = useRef(null)
+  const emailHref = useMemo(() => {
+    const resolved = resolveContactEmail(CONTACT_EMAIL)
+    return resolved ? `mailto:${resolved}` : ''
+  }, [CONTACT_EMAIL])
 
   // 单个图标的通用样式：40px 圆形容器 + 居中，与其它悬浮按钮一致
   const iconWrapperCls =
@@ -141,12 +144,11 @@ const SocialButton = () => {
               <i className='transform hover:scale-125 duration-150 fab fa-instagram' />
             </a>
           )}
-          {CONTACT_EMAIL && (
+          {emailHref && (
             <a
-              onClick={e => handleEmailClick(e, emailIcon, CONTACT_EMAIL)}
+              href={emailHref}
               title='email'
-              className={`cursor-pointer ${iconWrapperCls}`}
-              ref={emailIcon}>
+              className={`cursor-pointer ${iconWrapperCls}`}>
               <i className='transform hover:scale-125 duration-150 fas fa-envelope' />
             </a>
           )}
