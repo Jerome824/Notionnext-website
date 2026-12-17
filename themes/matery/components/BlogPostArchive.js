@@ -29,7 +29,7 @@ const BlogPostArchive = ({ posts = [], archiveTitle }) => {
                   &nbsp;
                   <SmartLink
                     href={post?.href}
-                    passHref
+                    prefetch={false}
                     className='dark:text-brand-dark-ink dark:hover:text-brand-dark-gold overflow-x-hidden hover:underline hover:text-brand-purple-700 cursor-pointer text-brand-ink'>
                     {post.title}
                   </SmartLink>

@@ -50,36 +50,54 @@ const BlogPostCard = ({
       {/* 卡片主体 */}
       <header className='group flex flex-col h-full justify-between'>
         {/* 头部图片 填充卡片 */}
-        {showPageCover && (
-          <SmartLink href={post?.href} passHref legacyBehavior>
-            <div className={`flex w-full ${compact ? 'h-44' : 'h-52'} relative duration-200 rounded-t-lg cursor-pointer transform overflow-hidden`}>
-              <LazyImage
-                src={post?.pageCoverThumbnail}
-                alt={post.title}
-                className='h-full w-full group-hover:scale-110 group-hover:brightness-75 rounded-t-lg transform object-cover duration-500'
-              />
-              <h2 className='editorial-display absolute bottom-0 left-0 text-white p-5 text-xl sm:text-2xl font-medium leading-snug replace break-words w-full shadow-text z-30'>
-                {siteConfig('POST_TITLE_ICON') && (
-                  <NotionIcon icon={post.pageIcon} />
-                )}
-                {post.title}
-              </h2>
-              {/* 放在图片的阴影遮罩，便于突出文字 */}
-              <div className='h-2/3 w-full absolute left-0 bottom-0 z-20 transition-all duration-200 pointer-events-none'>
-                <div className='h-full w-full absolute bg-gradient-to-t from-black/80 via-black/30 to-transparent'></div>
-              </div>
+        {showPageCover ? (
+          <SmartLink
+            href={post?.href}
+            prefetch={false}
+            className={`flex w-full ${compact ? 'h-44' : 'h-52'} relative duration-200 rounded-t-lg cursor-pointer transform overflow-hidden`}>
+            <LazyImage
+              src={post?.pageCoverThumbnail}
+              alt={post.title}
+              className='h-full w-full group-hover:scale-110 group-hover:brightness-75 rounded-t-lg transform object-cover duration-500'
+            />
+            <h2 className='editorial-display absolute bottom-0 left-0 text-white p-5 text-xl sm:text-2xl font-medium leading-snug replace break-words w-full shadow-text z-30'>
+              {siteConfig('POST_TITLE_ICON') && (
+                <NotionIcon icon={post.pageIcon} />
+              )}
+              {post.title}
+            </h2>
+            {/* 放在图片的阴影遮罩，便于突出文字 */}
+            <div className='h-2/3 w-full absolute left-0 bottom-0 z-20 transition-all duration-200 pointer-events-none'>
+              <div className='h-full w-full absolute bg-gradient-to-t from-black/80 via-black/30 to-transparent'></div>
             </div>
+          </SmartLink>
+        ) : (
+          <SmartLink
+            href={post?.href}
+            prefetch={false}
+            className='block px-5 pt-5 text-xl font-medium leading-snug text-brand-ink hover:text-brand-purple-700 dark:text-brand-dark-ink dark:hover:text-brand-dark-gold transition-colors cursor-pointer'>
+            <h2 className='editorial-display replace break-words'>
+              {siteConfig('POST_TITLE_ICON') && (
+                <NotionIcon icon={post.pageIcon} />
+              )}
+              {post.title}
+            </h2>
           </SmartLink>
         )}
 
         {/* 文字描述 */}
         <main className='flex flex-col flex-1 justify-between'>
-          {/* 描述 */}
-          <div className='px-5 pt-3 pb-2 flex flex-col w-full text-brand-ink-soft dark:text-brand-dark-ink'>
+          {/* 描述：整个摘要区可直接点击阅读 */}
+          <div className='px-5 pt-3 pb-2 flex flex-col flex-1 justify-between w-full text-brand-ink-soft dark:text-brand-dark-ink'>
             {(!showPreview || showSummary) && post.summary && (
-              <p className='replace my-1.5 text-base leading-relaxed line-clamp-3'>
-                {post.summary}
-              </p>
+              <SmartLink
+                href={post?.href}
+                prefetch={false}
+                className='block flex-1 cursor-pointer group/summary focus:outline-none'>
+                <p className='replace my-1.5 text-base leading-relaxed line-clamp-3 transition-colors group-hover/summary:text-brand-ink dark:group-hover/summary:text-brand-dark-ink'>
+                  {post.summary}
+                </p>
+              </SmartLink>
             )}
 
             <div className='text-brand-ink-muted font-mono tabular-nums justify-between items-center flex my-2 pt-2 border-t border-brand-line/70 dark:border-brand-dark-line dark:text-brand-dark-ink-soft text-xs'>
