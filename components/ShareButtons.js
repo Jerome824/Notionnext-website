@@ -84,7 +84,7 @@ const ShareButtons = ({ post }) => {
     .map(item => item.trim())
     .filter(Boolean)
   const contactEmail =
-    resolveContactEmail(siteConfig('CONTACT_EMAIL')) || 'jerome.lau824@outlook.com'
+    resolveContactEmail(siteConfig('CONTACT_EMAIL')) || 'contact@jeromelau.loc.cc'
   const titleWithSiteInfo = title + ' | ' + siteConfig('TITLE')
   const { locale } = useGlobal()
   const [qrCodeShow, setQrCodeShow] = useState(false)

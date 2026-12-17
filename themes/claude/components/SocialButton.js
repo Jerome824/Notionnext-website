@@ -1,14 +1,17 @@
 import { siteConfig } from '@/lib/config'
-import { handleEmailClick } from '@/lib/plugins/mailEncrypt'
-import { useRef } from 'react'
+import { resolveContactEmail } from '@/lib/plugins/mailEncrypt'
+import { useMemo } from 'react'
 
 /**
  * 社交联系方式 — Claude Docs 风格
  * 小图标水平行，含 padding 防止 hover 溢出
  */
 const SocialButton = () => {
-  const emailIcon = useRef(null)
   const CONTACT_EMAIL = siteConfig('CONTACT_EMAIL')
+  const emailHref = useMemo(() => {
+    const resolved = resolveContactEmail(CONTACT_EMAIL)
+    return resolved ? `mailto:${resolved}` : ''
+  }, [CONTACT_EMAIL])
 
   return (
     <div className='claude-social-row flex-wrap'>
@@ -57,12 +60,8 @@ const SocialButton = () => {
           <i className='fab fa-instagram' />
         </a>
       )}
-      {CONTACT_EMAIL && (
-        <a
-          onClick={e => handleEmailClick(e, emailIcon, CONTACT_EMAIL)}
-          title='Email'
-          className='cursor-pointer'
-          ref={emailIcon}>
+      {emailHref && (
+        <a href={emailHref} title='Email' className='cursor-pointer'>
           <i className='fas fa-envelope' />
         </a>
       )}
