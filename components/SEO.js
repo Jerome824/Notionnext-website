@@ -32,19 +32,24 @@ const SEO = props => {
   useEffect(() => {
     if (!hasWebFontUrl) return
 
+    const urls = (Array.isArray(webFontUrl) ? webFontUrl : [webFontUrl]).filter(
+      Boolean
+    )
+    if (urls.length === 0) return
+
     const timeoutId = window.setTimeout(() => {
       // 使用WebFontLoader字体加载
       loadExternalResource(
         'https://cdnjs.cloudflare.com/ajax/libs/webfont/1.6.28/webfontloader.js',
         'js'
-      ).then(url => {
+      ).then(() => {
         const WebFont = window?.WebFont
         if (WebFont) {
-          // console.log('LoadWebFont', webFontUrl)
+          // console.log('LoadWebFont', urls)
           WebFont.load({
             custom: {
               // families: ['"LXGW WenKai"'],
-              urls: webFontUrl
+              urls
             }
           })
         }
